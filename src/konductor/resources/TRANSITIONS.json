@@ -1,0 +1,507 @@
+{
+  "schema_version": "2.0",
+  "run": {
+    "initial": "ADMITTED",
+    "terminal": [
+      "SUCCEEDED",
+      "PARTIAL",
+      "FAILED",
+      "CANCELLED"
+    ],
+    "transitions": [
+      {
+        "from": "ADMITTED",
+        "to": "READY",
+        "guard": "admission_valid"
+      },
+      {
+        "from": "READY",
+        "to": "RUNNING",
+        "guard": "lease_budget_valid"
+      },
+      {
+        "from": "RUNNING",
+        "to": "READY",
+        "guard": "boundary_committed"
+      },
+      {
+        "from": "READY",
+        "to": "WAITING",
+        "guard": "interrupt_persisted"
+      },
+      {
+        "from": "RUNNING",
+        "to": "WAITING",
+        "guard": "interrupt_persisted"
+      },
+      {
+        "from": "WAITING",
+        "to": "READY",
+        "guard": "interrupt_resolved_fresh"
+      },
+      {
+        "from": "RUNNING",
+        "to": "SUCCEEDED",
+        "guard": "all_required_proven_and_effects_confirmed"
+      },
+      {
+        "from": "RUNNING",
+        "to": "PARTIAL",
+        "guard": "partial_permitted_limits_disclosed"
+      },
+      {
+        "from": "WAITING",
+        "to": "PARTIAL",
+        "guard": "partial_permitted_limits_disclosed"
+      },
+      {
+        "from": "ADMITTED",
+        "to": "FAILED",
+        "guard": "fatal_error_recorded"
+      },
+      {
+        "from": "READY",
+        "to": "FAILED",
+        "guard": "fatal_error_recorded"
+      },
+      {
+        "from": "RUNNING",
+        "to": "FAILED",
+        "guard": "fatal_error_recorded"
+      },
+      {
+        "from": "WAITING",
+        "to": "FAILED",
+        "guard": "fatal_error_recorded"
+      },
+      {
+        "from": "ADMITTED",
+        "to": "CANCEL_REQUESTED",
+        "guard": "cancel_authorized"
+      },
+      {
+        "from": "READY",
+        "to": "CANCEL_REQUESTED",
+        "guard": "cancel_authorized"
+      },
+      {
+        "from": "RUNNING",
+        "to": "CANCEL_REQUESTED",
+        "guard": "cancel_authorized"
+      },
+      {
+        "from": "WAITING",
+        "to": "CANCEL_REQUESTED",
+        "guard": "cancel_authorized"
+      },
+      {
+        "from": "CANCEL_REQUESTED",
+        "to": "CANCELLED",
+        "guard": "leases_closed_or_expired_uncertainty_transferred"
+      }
+    ]
+  },
+  "task": {
+    "initial": "PLANNED",
+    "terminal": [
+      "COMPLETED",
+      "FAILED",
+      "CANCELLED",
+      "SUPERSEDED"
+    ],
+    "transitions": [
+      {
+        "from": "PLANNED",
+        "to": "READY",
+        "guard": "dependencies_satisfied"
+      },
+      {
+        "from": "READY",
+        "to": "RUNNING",
+        "guard": "claim_valid"
+      },
+      {
+        "from": "RUNNING",
+        "to": "COMPLETED",
+        "guard": "committed"
+      },
+      {
+        "from": "RUNNING",
+        "to": "RETRY_WAIT",
+        "guard": "retry_safe_bounded"
+      },
+      {
+        "from": "RETRY_WAIT",
+        "to": "READY",
+        "guard": "retry_due"
+      },
+      {
+        "from": "RUNNING",
+        "to": "WAITING",
+        "guard": "interrupt"
+      },
+      {
+        "from": "WAITING",
+        "to": "READY",
+        "guard": "condition_resolved"
+      },
+      {
+        "from": "PLANNED",
+        "to": "SUPERSEDED",
+        "guard": "plan_revision_valid"
+      },
+      {
+        "from": "PLANNED",
+        "to": "FAILED",
+        "guard": "failure_policy"
+      },
+      {
+        "from": "READY",
+        "to": "FAILED",
+        "guard": "failure_policy"
+      },
+      {
+        "from": "RUNNING",
+        "to": "FAILED",
+        "guard": "failure_policy"
+      },
+      {
+        "from": "RETRY_WAIT",
+        "to": "FAILED",
+        "guard": "failure_policy"
+      },
+      {
+        "from": "WAITING",
+        "to": "FAILED",
+        "guard": "failure_policy"
+      },
+      {
+        "from": "PLANNED",
+        "to": "CANCELLED",
+        "guard": "parent_cancelled"
+      },
+      {
+        "from": "READY",
+        "to": "CANCELLED",
+        "guard": "parent_cancelled"
+      },
+      {
+        "from": "RUNNING",
+        "to": "CANCELLED",
+        "guard": "parent_cancelled"
+      },
+      {
+        "from": "RETRY_WAIT",
+        "to": "CANCELLED",
+        "guard": "parent_cancelled"
+      },
+      {
+        "from": "WAITING",
+        "to": "CANCELLED",
+        "guard": "parent_cancelled"
+      }
+    ]
+  },
+  "attempt": {
+    "initial": "CLAIMED",
+    "terminal": [
+      "COMMITTED",
+      "FAILED",
+      "EXPIRED",
+      "CANCELLED",
+      "STALE"
+    ],
+    "transitions": [
+      {
+        "from": "CLAIMED",
+        "to": "STARTED",
+        "guard": "lease_active"
+      },
+      {
+        "from": "STARTED",
+        "to": "RESULT_RECORDED",
+        "guard": "typed_pending"
+      },
+      {
+        "from": "RESULT_RECORDED",
+        "to": "COMMITTED",
+        "guard": "fence_and_boundary_valid"
+      },
+      {
+        "from": "CLAIMED",
+        "to": "EXPIRED",
+        "guard": "lease_expired"
+      },
+      {
+        "from": "CLAIMED",
+        "to": "STALE",
+        "guard": "stale_fence"
+      },
+      {
+        "from": "CLAIMED",
+        "to": "FAILED",
+        "guard": "attempt_failed"
+      },
+      {
+        "from": "CLAIMED",
+        "to": "CANCELLED",
+        "guard": "cancelled"
+      },
+      {
+        "from": "STARTED",
+        "to": "EXPIRED",
+        "guard": "lease_expired"
+      },
+      {
+        "from": "STARTED",
+        "to": "STALE",
+        "guard": "stale_fence"
+      },
+      {
+        "from": "STARTED",
+        "to": "FAILED",
+        "guard": "attempt_failed"
+      },
+      {
+        "from": "STARTED",
+        "to": "CANCELLED",
+        "guard": "cancelled"
+      },
+      {
+        "from": "RESULT_RECORDED",
+        "to": "EXPIRED",
+        "guard": "lease_expired"
+      },
+      {
+        "from": "RESULT_RECORDED",
+        "to": "STALE",
+        "guard": "stale_fence"
+      },
+      {
+        "from": "RESULT_RECORDED",
+        "to": "FAILED",
+        "guard": "attempt_failed"
+      },
+      {
+        "from": "RESULT_RECORDED",
+        "to": "CANCELLED",
+        "guard": "cancelled"
+      }
+    ]
+  },
+  "effect": {
+    "initial": "RECORDED",
+    "terminal": [
+      "CONFIRMED",
+      "FAILED_NO_EFFECT",
+      "DENIED",
+      "EXPIRED",
+      "CANCELLED"
+    ],
+    "transitions": [
+      {
+        "from": "RECORDED",
+        "to": "AUTHORIZED",
+        "guard": "fresh_policy_approval"
+      },
+      {
+        "from": "AUTHORIZED",
+        "to": "DISPATCHED",
+        "guard": "dispatch_CAS_before_call"
+      },
+      {
+        "from": "DISPATCHED",
+        "to": "CONFIRMED",
+        "guard": "valid_receipt"
+      },
+      {
+        "from": "DISPATCHED",
+        "to": "FAILED_NO_EFFECT",
+        "guard": "definitive_no_effect"
+      },
+      {
+        "from": "DISPATCHED",
+        "to": "UNKNOWN",
+        "guard": "ambiguous_or_crash"
+      },
+      {
+        "from": "UNKNOWN",
+        "to": "CONFIRMED",
+        "guard": "reconciled_receipt"
+      },
+      {
+        "from": "UNKNOWN",
+        "to": "FAILED_NO_EFFECT",
+        "guard": "definitive_no_effect"
+      },
+      {
+        "from": "UNKNOWN",
+        "to": "AUTHORIZED",
+        "guard": "proof_no_effect_safe_retry_fresh_policy"
+      },
+      {
+        "from": "RECORDED",
+        "to": "DENIED",
+        "guard": "policy_denied"
+      },
+      {
+        "from": "RECORDED",
+        "to": "EXPIRED",
+        "guard": "deadline_expired"
+      },
+      {
+        "from": "RECORDED",
+        "to": "CANCELLED",
+        "guard": "cancel_before_dispatch"
+      },
+      {
+        "from": "AUTHORIZED",
+        "to": "DENIED",
+        "guard": "policy_denied"
+      },
+      {
+        "from": "AUTHORIZED",
+        "to": "EXPIRED",
+        "guard": "deadline_expired"
+      },
+      {
+        "from": "AUTHORIZED",
+        "to": "CANCELLED",
+        "guard": "cancel_before_dispatch"
+      }
+    ],
+    "notes": "FAILED_NO_EFFECT terminal for recorded operation when closed; for safe retry resolve UNKNOWN with definitive no effect and choose authorized branch before closing. Observations appended separately even after terminal; conflicts escalate."
+  },
+  "artifact": {
+    "initial": "DRAFT",
+    "terminal": [
+      "SUPERSEDED",
+      "REJECTED",
+      "REVOKED"
+    ],
+    "transitions": [
+      {
+        "from": "DRAFT",
+        "to": "REVIEW_READY",
+        "guard": "submit_version"
+      },
+      {
+        "from": "REVIEW_READY",
+        "to": "REVISION_REQUIRED",
+        "guard": "review_defect"
+      },
+      {
+        "from": "REVIEW_READY",
+        "to": "APPROVED",
+        "guard": "review_accepted"
+      },
+      {
+        "from": "APPROVED",
+        "to": "LOCKED",
+        "guard": "lock_authorized"
+      },
+      {
+        "from": "LOCKED",
+        "to": "SUPERSEDED",
+        "guard": "new_version_locked"
+      },
+      {
+        "from": "REVIEW_READY",
+        "to": "REJECTED",
+        "guard": "review_rejected"
+      },
+      {
+        "from": "DRAFT",
+        "to": "REVOKED",
+        "guard": "revoke_authorized"
+      },
+      {
+        "from": "REVIEW_READY",
+        "to": "REVOKED",
+        "guard": "revoke_authorized"
+      },
+      {
+        "from": "REVISION_REQUIRED",
+        "to": "REVOKED",
+        "guard": "revoke_authorized"
+      },
+      {
+        "from": "APPROVED",
+        "to": "REVOKED",
+        "guard": "revoke_authorized"
+      },
+      {
+        "from": "LOCKED",
+        "to": "REVOKED",
+        "guard": "revoke_authorized"
+      }
+    ],
+    "notes": "REVISION_REQUIRED leads to fresh DRAFT version, not mutation of same content."
+  },
+  "memory": {
+    "initial": "CANDIDATE",
+    "terminal": [
+      "REJECTED",
+      "SUPERSEDED",
+      "REVOKED",
+      "EXPIRED"
+    ],
+    "transitions": [
+      {
+        "from": "CANDIDATE",
+        "to": "VERIFIED",
+        "guard": "provenance_valid"
+      },
+      {
+        "from": "CANDIDATE",
+        "to": "REJECTED",
+        "guard": "invalid"
+      },
+      {
+        "from": "VERIFIED",
+        "to": "ADMITTED",
+        "guard": "admission_authorized"
+      },
+      {
+        "from": "VERIFIED",
+        "to": "REJECTED",
+        "guard": "review_rejected"
+      },
+      {
+        "from": "ADMITTED",
+        "to": "SUPERSEDED",
+        "guard": "new_admission"
+      },
+      {
+        "from": "CANDIDATE",
+        "to": "REVOKED",
+        "guard": "revoke"
+      },
+      {
+        "from": "VERIFIED",
+        "to": "REVOKED",
+        "guard": "revoke"
+      },
+      {
+        "from": "ADMITTED",
+        "to": "REVOKED",
+        "guard": "revoke"
+      },
+      {
+        "from": "CANDIDATE",
+        "to": "EXPIRED",
+        "guard": "ttl_expired"
+      },
+      {
+        "from": "VERIFIED",
+        "to": "EXPIRED",
+        "guard": "ttl_expired"
+      },
+      {
+        "from": "ADMITTED",
+        "to": "EXPIRED",
+        "guard": "ttl_expired"
+      }
+    ]
+  }
+}

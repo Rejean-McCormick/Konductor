@@ -6,6 +6,27 @@ Konductor transforms a mission into verifiable work. It orchestrates reasoning, 
 
 > **Reference architecture v2.0 — complete specification of the target system.** This README describes the normative behavior of the finished product, not its delivery status. The actual state of the repository and available evidence are documented in [Implementation Status](docs/statut/ETAT_REALISATION.md).
 
+## Current Development Build
+
+**Runtime 0.4.0.dev0 — local-tested development snapshot, not production-qualified.** The repository
+contains the native runtime and candidate checks for all 40 qualification scenarios.
+The local synthetic campaign passed 87 tests (one real-sandbox test excluded).
+See [local test evidence](docs/evidence/LOCAL_TEST_V0.4.md). External integrations without
+owner-approved contracts remain disabled.
+
+See [v0.4 construction changes and remaining gates](docs/implementation/CONSTRUCTION_V0.4.md)
+and [implementation status](docs/statut/ETAT_REALISATION.md).
+
+```sh
+python -m pip install -e ".[dev,http]"
+konductor doctor
+konductor serve
+```
+
+The default profile is local simulation. To inspect the deferred campaign plan without
+running tests: `konductor qualify --repo .`. To run the local candidate campaign later:
+`konductor qualify --repo . --output qualification-v04`.
+
 ## System Capabilities
 
 - Deterministic execution, single model invocation, hybrid workflows, bounded autonomous agents, and adaptive teams.
@@ -73,7 +94,7 @@ The [architecture reference entry point](docs/architecture/00_REFERENCE.md) is t
 
 ## Building Konductor with AI
 
-The [implementation kit](docs/implementation/00_START_HERE.md) translates the architecture into a comprehensive coding plan: 48 interdependent tickets, module structure, signatures, ABI schemas and state machines, tables and transactions, algorithms, fixtures, and qualification tests. Read [AGENTS.md](AGENTS.md), select the first eligible ticket from the [backlog](docs/implementation/tracking/BACKLOG.json), and update the [tracking state](docs/implementation/tracking/STATE.json) once actual evidence is available. The kit is a construction guide, not an already implemented application.
+The [implementation kit](docs/implementation/00_START_HERE.md) translates the architecture into a comprehensive coding plan: 48 interdependent tickets, module structure, signatures, ABI schemas and state machines, tables and transactions, algorithms, fixtures, and qualification tests. Read [AGENTS.md](AGENTS.md), select the first eligible ticket from the [backlog](docs/implementation/tracking/BACKLOG.json), and update the [tracking state](docs/implementation/tracking/STATE.json) once actual evidence is available. The kit is the normative coding guide; the actual implementation and qualification state are recorded separately.
 
 ## Identity and Independence
 
@@ -82,3 +103,5 @@ Konductor draws inspiration from LangGraph, CrewAI, AG2, MetaGPT, Microsoft Agen
 Konductor can be integrated into kOA without replacing Orgo (business work), Interaction Kernel (interoperability), Konfid (security and authority), diK (lexicon and identities), or Spek (editorial production). Interactions are adaptable, versioned, and never implicitly authorized.
 
 Inspirations and sources are documented in [ACKNOWLEDGEMENTS](ACKNOWLEDGEMENTS.md) and [Sources](docs/architecture/14_SOURCES.md). Earlier designs are preserved in [docs/historique](docs/historique/README.md).
+
+[French README (v0.3 historical edition)](README.fr.md)

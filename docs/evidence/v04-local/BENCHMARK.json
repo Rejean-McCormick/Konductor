@@ -1,0 +1,88 @@
+{
+  "profile": "local-sim",
+  "synthetic": true,
+  "qualification": false,
+  "repetitions": 5,
+  "results": [
+    {
+      "mode": "D0",
+      "workflow": "audit-inventory",
+      "p50_ms": 218,
+      "p95_ms": 259,
+      "statuses": {
+        "SUCCEEDED": 5
+      },
+      "model_calls": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "mode": "D1",
+      "workflow": "audit-docs-readonly",
+      "p50_ms": 304,
+      "p95_ms": 355,
+      "statuses": {
+        "SUCCEEDED": 5
+      },
+      "model_calls": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "mode": "D2",
+      "workflow": "audit-conditional",
+      "p50_ms": 357,
+      "p95_ms": 425,
+      "statuses": {
+        "SUCCEEDED": 5
+      },
+      "model_calls": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "mode": "D3",
+      "workflow": "audit-agent",
+      "p50_ms": 360,
+      "p95_ms": 403,
+      "statuses": {
+        "SUCCEEDED": 5
+      },
+      "model_calls": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "mode": "D4",
+      "workflow": "audit-delegated",
+      "p50_ms": 742,
+      "p95_ms": 865,
+      "statuses": {
+        "SUCCEEDED": 5
+      },
+      "model_calls": [
+        2,
+        2,
+        2,
+        2,
+        2
+      ]
+    }
+  ]
+}

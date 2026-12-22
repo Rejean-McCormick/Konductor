@@ -1,0 +1,13 @@
+{
+  "id": "audit-docs",
+  "version": "2.0",
+  "required_criteria": ["contract", "evidence"],
+  "allow_partial": true,
+  "nodes": [
+    {"id": "inventory", "kind": "INVENTORY", "depends": []},
+    {"id": "analyze", "kind": "ANALYZE", "depends": ["inventory"]},
+    {"id": "evaluate", "kind": "EVALUATE", "depends": ["analyze"]},
+    {"id": "export", "kind": "EXPORT", "depends": ["evaluate"], "required": false, "config": {"tool": "fake-export"}},
+    {"id": "finalize", "kind": "FINALIZE", "depends": ["export"]}
+  ]
+}

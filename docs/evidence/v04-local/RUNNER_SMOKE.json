@@ -1,0 +1,575 @@
+{
+  "profile": "local-sim",
+  "source_digest": "e1dbfdc70b060899e55377a8ff703bb022273667f2ac5132829b206c43a37fb1",
+  "qualification": false,
+  "scenarios": [
+    {
+      "id": "Q01",
+      "tests": [
+        "tests/qualification/test_q01_workflow.py"
+      ],
+      "status": "NOT_RUN",
+      "external_gate": false,
+      "supporting_tasks": [
+        "K015",
+        "K032",
+        "K038"
+      ]
+    },
+    {
+      "id": "Q02",
+      "tests": [
+        "tests/qualification/test_q02_guards.py"
+      ],
+      "status": "NOT_RUN",
+      "external_gate": false,
+      "supporting_tasks": [
+        "K004",
+        "K005",
+        "K010",
+        "K012",
+        "K015",
+        "K028",
+        "K029"
+      ]
+    },
+    {
+      "id": "Q03",
+      "tests": [
+        "tests/qualification/test_q03_conflict.py"
+      ],
+      "status": "CHECKS_PASSED_REVIEW_REQUIRED",
+      "external_gate": false,
+      "supporting_tasks": [
+        "K007",
+        "K011",
+        "K039"
+      ],
+      "exit_code": 0,
+      "report_sha256": "b0feaae200c42159c0d50228c1244af18164ccdb5d60227b597c3840c8a30697",
+      "counts": {
+        "passed": 1,
+        "failed": 0,
+        "skipped": 0
+      },
+      "elapsed_ms": 666
+    },
+    {
+      "id": "Q04",
+      "tests": [
+        "tests/qualification/test_q04_reducer.py"
+      ],
+      "status": "NOT_RUN",
+      "external_gate": false,
+      "supporting_tasks": [
+        "K011",
+        "K015",
+        "K030",
+        "K039"
+      ]
+    },
+    {
+      "id": "Q05",
+      "tests": [
+        "tests/qualification/test_q05_pending.py"
+      ],
+      "status": "NOT_RUN",
+      "external_gate": false,
+      "supporting_tasks": [
+        "K007",
+        "K008",
+        "K015",
+        "K016",
+        "K038",
+        "K039"
+      ]
+    },
+    {
+      "id": "Q06",
+      "tests": [
+        "tests/qualification/test_q06_replay.py"
+      ],
+      "status": "NOT_RUN",
+      "external_gate": false,
+      "supporting_tasks": [
+        "K008",
+        "K017",
+        "K038"
+      ]
+    },
+    {
+      "id": "Q07",
+      "tests": [
+        "tests/qualification/test_q07_fork.py"
+      ],
+      "status": "NOT_RUN",
+      "external_gate": false,
+      "supporting_tasks": [
+        "K018",
+        "K038"
+      ]
+    },
+    {
+      "id": "Q08",
+      "tests": [
+        "tests/qualification/test_q08_receipt.py"
+      ],
+      "status": "NOT_RUN",
+      "external_gate": false,
+      "supporting_tasks": [
+        "K023",
+        "K024",
+        "K038"
+      ]
+    },
+    {
+      "id": "Q09",
+      "tests": [
+        "tests/qualification/test_q09_identity.py"
+      ],
+      "status": "NOT_RUN",
+      "external_gate": false,
+      "supporting_tasks": [
+        "K009",
+        "K020",
+        "K035"
+      ]
+    },
+    {
+      "id": "Q10",
+      "tests": [
+        "tests/qualification/test_q10_lease.py"
+      ],
+      "status": "NOT_RUN",
+      "external_gate": false,
+      "supporting_tasks": [
+        "K014",
+        "K019",
+        "K039"
+      ]
+    },
+    {
+      "id": "Q11",
+      "tests": [
+        "tests/qualification/test_q11_budget.py"
+      ],
+      "status": "NOT_RUN",
+      "external_gate": false,
+      "supporting_tasks": [
+        "K012",
+        "K013",
+        "K014",
+        "K030",
+        "K039"
+      ]
+    },
+    {
+      "id": "Q12",
+      "tests": [
+        "tests/qualification/test_q12_breaker.py"
+      ],
+      "status": "NOT_RUN",
+      "external_gate": false,
+      "supporting_tasks": [
+        "K013",
+        "K014",
+        "K016",
+        "K019",
+        "K026",
+        "K029",
+        "K032"
+      ]
+    },
+    {
+      "id": "Q13",
+      "tests": [
+        "tests/qualification/test_q13_approval.py"
+      ],
+      "status": "NOT_RUN",
+      "external_gate": false,
+      "supporting_tasks": [
+        "K016",
+        "K022"
+      ]
+    },
+    {
+      "id": "Q14",
+      "tests": [
+        "tests/qualification/test_q14_revocation.py"
+      ],
+      "status": "NOT_RUN",
+      "external_gate": false,
+      "supporting_tasks": [
+        "K022",
+        "K023"
+      ]
+    },
+    {
+      "id": "Q15",
+      "tests": [
+        "tests/qualification/test_q15_injection.py"
+      ],
+      "status": "NOT_RUN",
+      "external_gate": false,
+      "supporting_tasks": [
+        "K021",
+        "K027",
+        "K028",
+        "K030",
+        "K033",
+        "K040",
+        "K043"
+      ]
+    },
+    {
+      "id": "Q16",
+      "tests": [
+        "tests/qualification/test_q16_scope.py"
+      ],
+      "status": "NOT_RUN",
+      "external_gate": false,
+      "supporting_tasks": [
+        "K007",
+        "K009",
+        "K025",
+        "K027",
+        "K033",
+        "K035",
+        "K039"
+      ]
+    },
+    {
+      "id": "Q17",
+      "tests": [
+        "tests/qualification/test_q17_blob.py"
+      ],
+      "status": "NOT_RUN",
+      "external_gate": false,
+      "supporting_tasks": [
+        "K025",
+        "K038"
+      ]
+    },
+    {
+      "id": "Q18",
+      "tests": [
+        "tests/qualification/test_q18_evidence.py"
+      ],
+      "status": "NOT_RUN",
+      "external_gate": false,
+      "supporting_tasks": [
+        "K005",
+        "K031",
+        "K032",
+        "K038"
+      ]
+    },
+    {
+      "id": "Q19",
+      "tests": [
+        "tests/qualification/test_q19_cancel.py"
+      ],
+      "status": "NOT_RUN",
+      "external_gate": false,
+      "supporting_tasks": [
+        "K005",
+        "K019",
+        "K023",
+        "K024"
+      ]
+    },
+    {
+      "id": "Q20",
+      "tests": [
+        "tests/qualification/test_q20_retention.py"
+      ],
+      "status": "NOT_RUN",
+      "external_gate": false,
+      "supporting_tasks": [
+        "K034"
+      ]
+    },
+    {
+      "id": "Q21",
+      "tests": [
+        "tests/qualification/test_q21_locale.py"
+      ],
+      "status": "NOT_RUN",
+      "external_gate": false,
+      "supporting_tasks": [
+        "K003",
+        "K027",
+        "K035",
+        "K036",
+        "K038",
+        "K042"
+      ]
+    },
+    {
+      "id": "Q22",
+      "tests": [
+        "tests/qualification/test_q22_reserved.py"
+      ],
+      "status": "NOT_RUN",
+      "external_gate": false,
+      "supporting_tasks": [
+        "K004",
+        "K009",
+        "K021",
+        "K040"
+      ]
+    },
+    {
+      "id": "Q23",
+      "tests": [
+        "tests/qualification/test_q23_version.py"
+      ],
+      "status": "NOT_RUN",
+      "external_gate": false,
+      "supporting_tasks": [
+        "K009",
+        "K010",
+        "K012",
+        "K017",
+        "K028"
+      ]
+    },
+    {
+      "id": "Q24",
+      "tests": [
+        "tests/qualification/test_q24_egress.py"
+      ],
+      "status": "NOT_RUN",
+      "external_gate": false,
+      "supporting_tasks": [
+        "K026",
+        "K027"
+      ]
+    },
+    {
+      "id": "Q25",
+      "tests": [
+        "tests/qualification/test_q25_projection.py"
+      ],
+      "status": "NOT_RUN",
+      "external_gate": false,
+      "supporting_tasks": [
+        "K015",
+        "K020",
+        "K031",
+        "K032"
+      ]
+    },
+    {
+      "id": "Q26",
+      "tests": [
+        "tests/qualification/test_q26_contract_gate.py"
+      ],
+      "status": "NOT_RUN",
+      "external_gate": true,
+      "supporting_tasks": [
+        "K041",
+        "K042",
+        "K043"
+      ]
+    },
+    {
+      "id": "Q27",
+      "tests": [
+        "tests/qualification/test_q27_sdk.py"
+      ],
+      "status": "CHECKS_PASSED_REVIEW_REQUIRED",
+      "external_gate": false,
+      "supporting_tasks": [
+        "K035",
+        "K036",
+        "K037"
+      ],
+      "exit_code": 0,
+      "report_sha256": "a495964a07534f37e227331ecf2073e12fd0838b6ab97da48af2f236bb67d5b9",
+      "counts": {
+        "passed": 1,
+        "failed": 0,
+        "skipped": 0
+      },
+      "elapsed_ms": 365
+    },
+    {
+      "id": "Q28",
+      "tests": [
+        "tests/qualification/test_q28_canonical.py"
+      ],
+      "status": "NOT_RUN",
+      "external_gate": false,
+      "supporting_tasks": [
+        "K003",
+        "K004",
+        "K047"
+      ]
+    },
+    {
+      "id": "Q29",
+      "tests": [
+        "tests/qualification/test_q29_restore.py"
+      ],
+      "status": "NOT_RUN",
+      "external_gate": false,
+      "supporting_tasks": [
+        "K045"
+      ]
+    },
+    {
+      "id": "Q30",
+      "tests": [
+        "tests/qualification/test_q30_fairness.py"
+      ],
+      "status": "NOT_RUN",
+      "external_gate": true,
+      "supporting_tasks": [
+        "K014",
+        "K039",
+        "K044",
+        "K046"
+      ]
+    },
+    {
+      "id": "Q31",
+      "tests": [
+        "tests/qualification/test_q31_policy.py"
+      ],
+      "status": "NOT_RUN",
+      "external_gate": true,
+      "supporting_tasks": [
+        "K022",
+        "K040",
+        "K041",
+        "K044"
+      ]
+    },
+    {
+      "id": "Q32",
+      "tests": [
+        "tests/qualification/test_q32_sandbox.py"
+      ],
+      "status": "CHECKS_PASSED_REVIEW_REQUIRED",
+      "external_gate": true,
+      "supporting_tasks": [
+        "K040"
+      ],
+      "exit_code": 0,
+      "report_sha256": "e8f71c717c2df2464d899168b8c13e766965750f6bae7a5a03a6bb426e1ed36d",
+      "counts": {
+        "passed": 1,
+        "failed": 0,
+        "skipped": 0
+      },
+      "elapsed_ms": 315
+    },
+    {
+      "id": "Q33",
+      "tests": [
+        "tests/qualification/test_q33_catalog.py"
+      ],
+      "status": "NOT_RUN",
+      "external_gate": true,
+      "supporting_tasks": [
+        "K010",
+        "K021",
+        "K043",
+        "K047"
+      ]
+    },
+    {
+      "id": "Q34",
+      "tests": [
+        "tests/qualification/test_q34_memory.py"
+      ],
+      "status": "NOT_RUN",
+      "external_gate": false,
+      "supporting_tasks": [
+        "K033",
+        "K034"
+      ]
+    },
+    {
+      "id": "Q35",
+      "tests": [
+        "tests/qualification/test_q35_console.py"
+      ],
+      "status": "NOT_RUN",
+      "external_gate": false,
+      "supporting_tasks": [
+        "K037"
+      ]
+    },
+    {
+      "id": "Q36",
+      "tests": [
+        "tests/qualification/test_q36_migration.py"
+      ],
+      "status": "NOT_RUN",
+      "external_gate": true,
+      "supporting_tasks": [
+        "K045",
+        "K047"
+      ]
+    },
+    {
+      "id": "Q37",
+      "tests": [
+        "tests/qualification/test_q37_backpressure.py"
+      ],
+      "status": "NOT_RUN",
+      "external_gate": true,
+      "supporting_tasks": [
+        "K044",
+        "K046"
+      ]
+    },
+    {
+      "id": "Q38",
+      "tests": [
+        "tests/qualification/test_q38_modes.py"
+      ],
+      "status": "NOT_RUN",
+      "external_gate": false,
+      "supporting_tasks": [
+        "K026",
+        "K029",
+        "K031",
+        "K038",
+        "K046",
+        "K047"
+      ]
+    },
+    {
+      "id": "Q39",
+      "tests": [
+        "tests/qualification/test_q39_redaction.py"
+      ],
+      "status": "NOT_RUN",
+      "external_gate": true,
+      "supporting_tasks": [
+        "K034",
+        "K040",
+        "K044"
+      ]
+    },
+    {
+      "id": "Q40",
+      "tests": [
+        "tests/qualification/test_q40_compensation.py"
+      ],
+      "status": "NOT_RUN",
+      "external_gate": true,
+      "supporting_tasks": [
+        "K005",
+        "K024",
+        "K045"
+      ]
+    }
+  ],
+  "started_at": "2026-12-22T02:19:36.800Z",
+  "ended_at": "2026-12-22T02:19:38.149Z",
+  "source_unchanged": true
+}

@@ -1,0 +1,11 @@
+{
+  "server": "real loopback HTTP",
+  "profile": "local-sim",
+  "readiness": true,
+  "duplicate": true,
+  "status": "SUCCEEDED",
+  "events_read": 10,
+  "replay_hash_verified": true,
+  "external_calls": 0,
+  "artifact_roundtrip": true
+}

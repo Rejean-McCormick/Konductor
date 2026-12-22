@@ -1,21 +1,20 @@
-# État de réalisation — 21 décembre 2026
+# Implementation status — 21 December 2026
 
-Ce document est factuel et séparé de l'architecture cible complète. La référence v2.0 décrit le résultat attendu après réalisation ; les formulations normatives ne constituent pas des preuves que des fonctions tournent déjà.
+Reference architecture v2.0. Runtime **0.4.0.dev0** — source construction followed by a successful local test campaign.
 
-| Surface | État constaté |
+The [v0.4 construction report](../implementation/CONSTRUCTION_V0.4.md) records the actual changes and remaining limitations. The [v0.3 increment](../implementation/COMPLEMENTS_V0.3.md) and [v0.2 audit](../implementation/AUDIT_COUVERTURE_CODE_V0.2.md) are historical. [Machine-readable source inventory](SOURCE_INVENTORY_V0.4.json) records static inspection only. [Tracking state](../implementation/tracking/STATE.json) is authoritative for task proof and qualification.
+
+| Surface | Source state |
 |---|---|
-| Architecture et contrats fonctionnels | Référence documentaire v2.0 produite ; systématisation du design initial et définition d'un noyau propre |
-| Code source de Konductor | Absent de la capture de départ ; aucun code ajouté dans cette édition documentaire |
-| Tests exécutables | Absents de la capture de départ ; scénarios de qualification documentés, non exécutés |
-| Schémas machine, SDK et connecteurs | ABI documentaire JSON Schema construite et cas structuraux validés, signatures et interfaces spécifiées ; aucun SDK / connecteur exécutable livré |
-| Services et déploiements | Non vérifiés ; aucun déploiement engagé |
-| Intégrations kOA | Frontières et contrats de port décrits ; aucune intégration live vérifiée |
-| Benchmarks, sécurité et SLO | Exigences définies, aucune mesure de qualification de Konductor disponible |
+| Kernel | Durable journal, CAS, recovery, plan revisions, typed writes, budgets, leases and effect receipts |
+| Agentic execution | D0–D4 reference paths, eligible routing, bounded proposals, agent and model pins, repair and local delegation |
+| Hands | Tool checks, exact approvals, effect ledger, conservative reconciliation, simulated compensation |
+| Memory | Evidence/artifacts, candidate admission, retrieval, review, revocation and explicit retention |
+| Protocol | HTTP, CLI, SDK, local operator console, plan and proposal views |
+| Deployment | Local simulation, explicitly pinned previews, PostgreSQL/RLS source, backup and release gates |
+| Integrations | Offline owner profile validation; K041–K043 blocked without owner contracts and qualification |
+| Qualification | Local checks for all 40 scenarios; full normative qualification remains open; no task is DONE |
 
-Provenance : snapshot Konductor du 21 décembre 2026 (18 entrées + index) et profil RepoSurveyor 1.1.0 du 18 décembre 2026 (18 fichiers actifs, 15 documents, 6 804 lignes documentaires non vides, 0 fichiers source et test dans le périmètre mesuré). Le dépôt actif n'est pas inspecté. Ce profil historique ne mesure pas la qualité ou l'état après mise à jour documentaire.
+The local synthetic suite was executed in a clean Python 3.12 virtual environment: 87 passed, zero failed, one real-sandbox test deselected. Three defects were corrected (collection, lease binding and budget-aware waves). A real loopback SDK/HTTP smoke test and synthetic D0–D4 benchmark succeeded. See [local test evidence](../evidence/LOCAL_TEST_V0.4.md).
 
-La présente édition ne modifie aucune preuve antérieure ni lock externe. Le scénario de réalisation figure dans [Plan](../architecture/13_PLAN_REALISATION.md). Les phases de construction devront consigner versions, environnements, commandes, résultats et artefacts de preuve. Ne jamais déclarer PASS ou production-ready sans les résultats correspondants.
-
-## Kit de développement IA
-
-Le kit de construction contient 48 tickets, une matrice Q01–Q40, un état machine initial TODO/NOT_RUN, des schémas et fixtures synthétiques. Les 19 cas structuraux JSON Schema ont été vérifiés avec format-checker. Ce contrôle de documentation ne prouve aucun comportement du runtime. Les tests d'implémentation et qualifications restent NOT_RUN. Voir [kit](../implementation/00_START_HERE.md) et [STATE](../implementation/tracking/STATE.json).
+No external provider or integration, PostgreSQL staging, real sandbox, release promotion or production deployment was performed. Formal profile qualification and verified dependency locks remain open.

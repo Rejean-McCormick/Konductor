@@ -1,0 +1,27 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "konductor"
+version = "0.4.0.dev0"
+description = "Konductor native durable agentic runtime — initial implementation"
+requires-python = ">=3.12"
+dependencies = ["jsonschema>=4.18,<5"]
+[project.optional-dependencies]
+http = ["fastapi>=0.110,<1", "uvicorn>=0.27,<1"]
+postgres = ["psycopg[binary]>=3.1,<4"]
+auth = ["PyJWT[crypto]>=2.8,<3"]
+dev = ["pytest>=8,<10", "hypothesis>=6,<7", "ruff>=0.6,<1", "mypy>=1.10,<2", "httpx>=0.27,<1"]
+[project.scripts]
+konductor = "konductor.protocol.cli:main"
+[tool.setuptools.packages.find]
+where = ["src"]
+[tool.setuptools.package-data]
+konductor = ["resources/*.json", "resources/*.sql", "web/*.html", "web/*.js", "web/*.css"]
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "--import-mode=importlib"
+markers = ["live: explicit external service", "postgres: PostgreSQL", "load: load test", "sandbox_real: container isolation"]
+[tool.ruff]
+line-length = 110

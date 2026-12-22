@@ -1,0 +1,1 @@
+{"profile":"cell-preview","operator_enable":false,"allow_remote_models":false,"tenant_limits":{},"oidc":{"issuer":"","audience":"","keys":{},"subjects":{}},"routing":{"revision":"owner-required","cells":[],"tenants":{}},"routing_digest":"OWNER_REQUIRED","allowed_hosts":["localhost"],"allowed_origins":[],"sandbox":{"enabled":false},"qualification":"NOT_RUN"}

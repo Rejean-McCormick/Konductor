@@ -40,3 +40,7 @@ La référence d'architecture et le contrat multilingue prévalent. Le kit fixe 
 Les permissions d'un environnement, gates utilisateur et politiques propriétaires ne sont jamais remplacés par ces instructions. Le mandat de coder n'autorise pas un push, une publication, un déploiement, un service distant, une migration destructive ni l'exposition d'un secret.
 
 Commencer par K001 puis le chemin critique. Suivre les dépendances plutôt que la taille des lots ; si un test échoue ou une décision indispensable manque, mettre BLOCKED avec preuve et continuer seulement sur une tâche indépendante admissible.
+
+## Handoff V0.3
+
+Lire [la matrice des 27 compléments](COMPLEMENTS_V0.3.md) avant tout nouveau travail. Les preuves V0.2 ne qualifient pas V0.3. Prochaine étape : qualification locale et correction systématique, sans activer les profils externes.

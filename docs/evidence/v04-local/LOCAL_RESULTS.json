@@ -1,0 +1,266 @@
+{
+  "runtime": "0.4.0.dev0",
+  "profile": "local-sim",
+  "python": "3.12.16",
+  "clean_install": true,
+  "pip_check": "No broken requirements found.",
+  "command": "python -m pytest -q -m 'not live and not postgres and not load and not sandbox_real'",
+  "passed": 87,
+  "failed": 0,
+  "errors": 0,
+  "skipped": 0,
+  "deselected": 1,
+  "elapsed_seconds": 21.977,
+  "warnings": [
+    "Starlette TestClient warns about future httpx compatibility; tests passed."
+  ],
+  "scenario_checks": {
+    "Q01": {
+      "passed": 1,
+      "failed": 0,
+      "skipped": 0,
+      "formal_qualification": "NOT_RUN"
+    },
+    "Q02": {
+      "passed": 2,
+      "failed": 0,
+      "skipped": 0,
+      "formal_qualification": "NOT_RUN"
+    },
+    "Q03": {
+      "passed": 1,
+      "failed": 0,
+      "skipped": 0,
+      "formal_qualification": "NOT_RUN"
+    },
+    "Q04": {
+      "passed": 1,
+      "failed": 0,
+      "skipped": 0,
+      "formal_qualification": "NOT_RUN"
+    },
+    "Q05": {
+      "passed": 1,
+      "failed": 0,
+      "skipped": 0,
+      "formal_qualification": "NOT_RUN"
+    },
+    "Q06": {
+      "passed": 1,
+      "failed": 0,
+      "skipped": 0,
+      "formal_qualification": "NOT_RUN"
+    },
+    "Q07": {
+      "passed": 1,
+      "failed": 0,
+      "skipped": 0,
+      "formal_qualification": "NOT_RUN"
+    },
+    "Q08": {
+      "passed": 1,
+      "failed": 0,
+      "skipped": 0,
+      "formal_qualification": "NOT_RUN"
+    },
+    "Q09": {
+      "passed": 1,
+      "failed": 0,
+      "skipped": 0,
+      "formal_qualification": "NOT_RUN"
+    },
+    "Q10": {
+      "passed": 1,
+      "failed": 0,
+      "skipped": 0,
+      "formal_qualification": "NOT_RUN"
+    },
+    "Q11": {
+      "passed": 1,
+      "failed": 0,
+      "skipped": 0,
+      "formal_qualification": "NOT_RUN"
+    },
+    "Q12": {
+      "passed": 1,
+      "failed": 0,
+      "skipped": 0,
+      "formal_qualification": "NOT_RUN"
+    },
+    "Q13": {
+      "passed": 1,
+      "failed": 0,
+      "skipped": 0,
+      "formal_qualification": "NOT_RUN"
+    },
+    "Q14": {
+      "passed": 1,
+      "failed": 0,
+      "skipped": 0,
+      "formal_qualification": "NOT_RUN"
+    },
+    "Q15": {
+      "passed": 1,
+      "failed": 0,
+      "skipped": 0,
+      "formal_qualification": "NOT_RUN"
+    },
+    "Q16": {
+      "passed": 1,
+      "failed": 0,
+      "skipped": 0,
+      "formal_qualification": "NOT_RUN"
+    },
+    "Q17": {
+      "passed": 1,
+      "failed": 0,
+      "skipped": 0,
+      "formal_qualification": "NOT_RUN"
+    },
+    "Q18": {
+      "passed": 1,
+      "failed": 0,
+      "skipped": 0,
+      "formal_qualification": "NOT_RUN"
+    },
+    "Q19": {
+      "passed": 1,
+      "failed": 0,
+      "skipped": 0,
+      "formal_qualification": "NOT_RUN"
+    },
+    "Q20": {
+      "passed": 1,
+      "failed": 0,
+      "skipped": 0,
+      "formal_qualification": "NOT_RUN"
+    },
+    "Q21": {
+      "passed": 1,
+      "failed": 0,
+      "skipped": 0,
+      "formal_qualification": "NOT_RUN"
+    },
+    "Q22": {
+      "passed": 1,
+      "failed": 0,
+      "skipped": 0,
+      "formal_qualification": "NOT_RUN"
+    },
+    "Q23": {
+      "passed": 1,
+      "failed": 0,
+      "skipped": 0,
+      "formal_qualification": "NOT_RUN"
+    },
+    "Q24": {
+      "passed": 1,
+      "failed": 0,
+      "skipped": 0,
+      "formal_qualification": "NOT_RUN"
+    },
+    "Q25": {
+      "passed": 1,
+      "failed": 0,
+      "skipped": 0,
+      "formal_qualification": "NOT_RUN"
+    },
+    "Q26": {
+      "passed": 1,
+      "failed": 0,
+      "skipped": 0,
+      "formal_qualification": "NOT_RUN"
+    },
+    "Q27": {
+      "passed": 1,
+      "failed": 0,
+      "skipped": 0,
+      "formal_qualification": "NOT_RUN"
+    },
+    "Q28": {
+      "passed": 1,
+      "failed": 0,
+      "skipped": 0,
+      "formal_qualification": "NOT_RUN"
+    },
+    "Q29": {
+      "passed": 1,
+      "failed": 0,
+      "skipped": 0,
+      "formal_qualification": "NOT_RUN"
+    },
+    "Q30": {
+      "passed": 1,
+      "failed": 0,
+      "skipped": 0,
+      "formal_qualification": "NOT_RUN"
+    },
+    "Q31": {
+      "passed": 1,
+      "failed": 0,
+      "skipped": 0,
+      "formal_qualification": "NOT_RUN"
+    },
+    "Q32": {
+      "passed": 1,
+      "failed": 0,
+      "skipped": 0,
+      "formal_qualification": "NOT_RUN"
+    },
+    "Q33": {
+      "passed": 1,
+      "failed": 0,
+      "skipped": 0,
+      "formal_qualification": "NOT_RUN"
+    },
+    "Q34": {
+      "passed": 1,
+      "failed": 0,
+      "skipped": 0,
+      "formal_qualification": "NOT_RUN"
+    },
+    "Q35": {
+      "passed": 1,
+      "failed": 0,
+      "skipped": 0,
+      "formal_qualification": "NOT_RUN"
+    },
+    "Q36": {
+      "passed": 1,
+      "failed": 0,
+      "skipped": 0,
+      "formal_qualification": "NOT_RUN"
+    },
+    "Q37": {
+      "passed": 1,
+      "failed": 0,
+      "skipped": 0,
+      "formal_qualification": "NOT_RUN"
+    },
+    "Q38": {
+      "passed": 1,
+      "failed": 0,
+      "skipped": 0,
+      "formal_qualification": "NOT_RUN"
+    },
+    "Q39": {
+      "passed": 1,
+      "failed": 0,
+      "skipped": 0,
+      "formal_qualification": "NOT_RUN"
+    },
+    "Q40": {
+      "passed": 1,
+      "failed": 0,
+      "skipped": 0,
+      "formal_qualification": "NOT_RUN"
+    }
+  },
+  "formal_qualification": false,
+  "observed_bugs_fixed": [
+    "duplicate test module collection",
+    "attempt/task impersonation in pending results",
+    "aggregate reservation exceeded available wave budget"
+  ],
+  "source_manifest_sha256": "8e882125bdcda4ad47e1c09a981d15ed06b1b5dccea6e2561644bdef3d35d8dc"
+}

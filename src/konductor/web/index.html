@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="fr">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Konductor · Console locale</title><link rel="stylesheet" href="/style.css"></head>
+<body>
+<header class="top"><div class="brand"><span class="brand-mark">K</span><div><strong>Konductor</strong><small>Console opérateur</small></div></div><div class="profile"><span class="dot"></span> Local simulation <span id="connection" class="muted">Non connecté</span></div></header>
+<div class="layout">
+<aside>
+  <label for="token">Jeton de session local</label><div class="auth"><input type="password" id="token" autocomplete="off" placeholder="Jeton affiché par le serveur"><button id="connect">Connecter</button></div>
+  <div class="section-title"><h2>Missions</h2><button id="refresh" class="subtle">Actualiser</button></div>
+  <div id="runs" class="run-list"><p class="muted">Connectez-vous pour consulter les missions.</p></div>
+  <div class="new-run"><h3>Nouvelle mission</h3><label for="goal">Objectif</label><input id="goal" value="Auditer les documents sélectionnés">
+  <label for="files">Documents texte</label><input id="files" type="file" multiple accept=".txt,.md,.json,.csv">
+  <label for="workflow">Workflow</label><select id="workflow"><option value="audit-docs-readonly">Audit local, lecture seule</option><option value="audit-docs">Audit + export simulé</option><option value="audit-docs-parallel">Audit multiagent simulé</option><option value="audit-agent">Agent borné (D3)</option><option value="audit-conditional">Branchement conditionnel</option><option value="audit-map-reduce">Fan-out / fan-in</option><option value="audit-human-review">Revue humaine</option><option value="audit-delegated">Sous-run délégué</option></select>
+  <button id="submit">Créer</button><button id="demo" class="subtle">Mission de démonstration</button></div>
+</aside>
+<main>
+  <div id="notice" role="status" aria-live="polite"></div>
+  <div class="overview"><div><p class="eyebrow">Exécution durable</p><h1 id="run-title">Sélectionner une mission</h1><p id="run-subtitle" class="muted">Les actions distantes sont désactivées dans ce profil.</p></div><span id="run-status" class="status">—</span></div>
+  <div class="toolbar"><button id="execute">Exécuter jusqu’au blocage</button><button id="tick" class="subtle">Étape</button><button id="pause" class="subtle">Pause</button><button id="cancel" class="danger">Annuler</button><button id="replay" class="subtle">Rejeu sans effet</button></div>
+  <div class="metrics"><article><span>Étapes terminées</span><strong id="metric-progress">—</strong></article><article><span>Séquence</span><strong id="metric-seq">—</strong></article><article><span>Effets incertains</span><strong id="metric-unknown">—</strong></article><article><span>Appels modèle utilisés</span><strong id="metric-calls">—</strong></article></div>
+  <nav class="tabs" aria-label="Vue de la mission"><button data-tab="tasks" class="active">Workflow</button><button data-tab="timeline">Journal</button><button data-tab="reviews">Approbations</button><button data-tab="interrupts">Interruptions</button><button data-tab="effects">Effets</button><button data-tab="artifacts">Artefacts</button><button data-tab="budget">Budgets</button><button data-tab="lineage">Lignage</button><button data-tab="plans">Plans</button><button data-tab="proposals">Propositions</button><button data-tab="projection">Projection</button></nav>
+  <section id="panel" class="panel"><p class="muted">Aucune mission sélectionnée.</p></section>
+  <section id="details" class="panel hidden"><h2>Rejeu historique</h2><pre id="replay-output"></pre></section>
+</main>
+</div>
+<footer>Édition de construction 0.4 · Exécution simulée · Qualification à réaliser</footer>
+<script src="/app.js"></script>
+</body></html>

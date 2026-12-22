@@ -1,0 +1,798 @@
+[
+  {
+    "path": "configs/cell-preview.example.json",
+    "sha256": "3fd2d4fbeae610780272de9e522a0226c8f6c71eb133e415a4ffaf9cda5d2ee3"
+  },
+  {
+    "path": "configs/local-sim.json",
+    "sha256": "c1f153379d33bbfecec45bd5fd4842780d81409ff168e7bc9dcef5f0a5cd86ea"
+  },
+  {
+    "path": "configs/model-preview.example.json",
+    "sha256": "12da9c25db287e01c72eb4caee01f060d987123fa9bfbad168e20538a57f0546"
+  },
+  {
+    "path": "configs/team-preview.json",
+    "sha256": "dca6b29a009e7fafe85f93b2e626b1ead0991ae29e7ae8f6c649310e8e41e1b6"
+  },
+  {
+    "path": "contracts/KONDUCTOR_ABI.schema.json",
+    "sha256": "7faddf8aa566f85d552637b48ad2ef500cdc88a1f8cf843344181d987e4bd06b"
+  },
+  {
+    "path": "contracts/TRANSITIONS.json",
+    "sha256": "6766aadfa652bed91dbdb93a6341a05538b53b3aa239dd2b642c605c6e275975"
+  },
+  {
+    "path": "migrations/001_initial.sql",
+    "sha256": "3bbcacf763d1e8e053f5395fb592dcc4198e6c548bfd80ae5bc08df32652913a"
+  },
+  {
+    "path": "migrations/002_runtime_extensions.sql",
+    "sha256": "f5fc68eb8c3560cede44ead41f0730c0fbd13d6df12aab1cce798fd39fba8036"
+  },
+  {
+    "path": "migrations/003_completion.sql",
+    "sha256": "84df882293a3f778a40516086c312688c0c947678808e8e8b77e65d930f34351"
+  },
+  {
+    "path": "pyproject.toml",
+    "sha256": "f5ece89b1c82cac95491b49efec452c8f78307d428db6e5a7b78eba594645a51"
+  },
+  {
+    "path": "src/konductor/__init__.py",
+    "sha256": "b0c1730f864c042b3ae7b6ebf5ca050fb2f3e561008d07a20b1768d9da99dd8c"
+  },
+  {
+    "path": "src/konductor/__main__.py",
+    "sha256": "2e98c78454e7a32b7eb8b0f1b4d6f1e80e938c30577e0288e573a9c12af08b8f"
+  },
+  {
+    "path": "src/konductor/adapters/__init__.py",
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "path": "src/konductor/adapters/auth/__init__.py",
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "path": "src/konductor/adapters/auth/broker.py",
+    "sha256": "27e4e07f48eff5b51abdad7350bb92450390dc7fa7afb2e5deaf9f4f005bd18a"
+  },
+  {
+    "path": "src/konductor/adapters/auth/local.py",
+    "sha256": "af4f088ada62cf48845b4a2f5175bd41d4a84ae5d484d2970e9fd196ba604304"
+  },
+  {
+    "path": "src/konductor/adapters/auth/oidc.py",
+    "sha256": "8af94f2325ad110ef8c08213866a008b40232fd8fd85de97e856eb9b1f31bfe7"
+  },
+  {
+    "path": "src/konductor/adapters/auth/team.py",
+    "sha256": "492f2d406d855764a2102d61344b5f46f2d281354916d1db44e5e56a4afaeaae"
+  },
+  {
+    "path": "src/konductor/adapters/blobs/__init__.py",
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "path": "src/konductor/adapters/blobs/local.py",
+    "sha256": "adb1ca74806d5baaa0cd736161c52e9f19f53b358bf88beea9be85f29406418b"
+  },
+  {
+    "path": "src/konductor/adapters/fake/__init__.py",
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "path": "src/konductor/adapters/fake/clock.py",
+    "sha256": "68643de961d96cd28cc9c6ff320b252f2ccad17df2fea5477175cef11dd9d0a8"
+  },
+  {
+    "path": "src/konductor/adapters/fake/policy.py",
+    "sha256": "090b73da37774ecefe5bd7970ffab5a1b9a444ecf6a8a7eb530e6105a2154ca1"
+  },
+  {
+    "path": "src/konductor/adapters/fake/provider.py",
+    "sha256": "c6941be1544c1e74e52cd192792ec199423044c9d316b5bddbb7b31eccc6cc1b"
+  },
+  {
+    "path": "src/konductor/adapters/fake/tools.py",
+    "sha256": "6dd33440ef87b19081a389cc1c554e5c236264b833ef804cb0cd21f67f4a2c47"
+  },
+  {
+    "path": "src/konductor/adapters/integrations/__init__.py",
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "path": "src/konductor/adapters/integrations/a2a.py",
+    "sha256": "4a47f4e76cef37545f5644574f1d35284f4adcf597bc76ecc85ce19d8da3d8df"
+  },
+  {
+    "path": "src/konductor/adapters/integrations/base.py",
+    "sha256": "4914488b4787779fb018427ae9ea2520d8d55bd72dc384f41d8a4c6ab782a15b"
+  },
+  {
+    "path": "src/konductor/adapters/integrations/catalog.py",
+    "sha256": "9c1ca11df800a02170e78eba3b38325528f460f6908b340016546571789cb234"
+  },
+  {
+    "path": "src/konductor/adapters/integrations/dik.py",
+    "sha256": "57bc037d04bd68e1e7a5a8084b32cc65a1b25f7f9c8977e1eadb4c7b54ff2832"
+  },
+  {
+    "path": "src/konductor/adapters/integrations/ik.py",
+    "sha256": "1756ab7f80fbce3f02adfd591a79cfccc09085789920364b27ad0a1a2123d994"
+  },
+  {
+    "path": "src/konductor/adapters/integrations/konfid.py",
+    "sha256": "6c86e0f2eb0ec4d9a1bd1c814e49252d64192c18671e530289d700df0747f59d"
+  },
+  {
+    "path": "src/konductor/adapters/integrations/mcp.py",
+    "sha256": "0a0170c59f69af59b0445636ab00ccf8efd20c02e0a0bfafba20484b951ce225"
+  },
+  {
+    "path": "src/konductor/adapters/integrations/orgo.py",
+    "sha256": "5bcc30c739eccdf70be01f8bef8647cc378d19e0a3cf2200c2b1d529f2d66b79"
+  },
+  {
+    "path": "src/konductor/adapters/integrations/spek.py",
+    "sha256": "5441fb9044de5092cb91fef0ba4734d4db85380d9eeade95cccc7e98ae6156a8"
+  },
+  {
+    "path": "src/konductor/adapters/models/__init__.py",
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "path": "src/konductor/adapters/models/openai_compatible.py",
+    "sha256": "db3182ef682c7a8e358f301b6b7d4a7803cc81545e561f26a51da9e7d45a7a6b"
+  },
+  {
+    "path": "src/konductor/adapters/ops/__init__.py",
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "path": "src/konductor/adapters/ops/relay.py",
+    "sha256": "0d8650c3967659a10c54b539b8dbbf875f48ced54aebf40fb286868f1d1ee54a"
+  },
+  {
+    "path": "src/konductor/adapters/ops/sandbox.py",
+    "sha256": "3fb33508309941d67907845060597257deb13318c403b9fc31c622065dffdbb1"
+  },
+  {
+    "path": "src/konductor/adapters/ops/sandbox_tool.py",
+    "sha256": "534d634d1830b3e3dcb4f7678e61a7906455e9d5ccdf6269d1168f374731b9b7"
+  },
+  {
+    "path": "src/konductor/adapters/ops/telemetry.py",
+    "sha256": "574171efb6e50201f1994b33904248c2f654e6b545ce9aa99c0aeaee1021f4e0"
+  },
+  {
+    "path": "src/konductor/adapters/store/__init__.py",
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "path": "src/konductor/adapters/store/postgres.py",
+    "sha256": "d4ca912d2ab9b4cf6d89c89899d426f707fca1f907fa8dcc29a90c49a800d275"
+  },
+  {
+    "path": "src/konductor/adapters/store/scope.py",
+    "sha256": "2491588efea756ddabc6bc57c957c3501568fc8f8d86782ecdff2688a22d6b7a"
+  },
+  {
+    "path": "src/konductor/adapters/store/sqlite.py",
+    "sha256": "7d781fe5a40f641eebd6d37a14e6d5426c6f956de896c081e647640824d0c554"
+  },
+  {
+    "path": "src/konductor/agent/__init__.py",
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "path": "src/konductor/agent/contexts.py",
+    "sha256": "6cd0f7d4381e306d6b665a634bdbbc815bcbea85d6ca8478f0bb8c91fc2f869f"
+  },
+  {
+    "path": "src/konductor/agent/episode.py",
+    "sha256": "4643ef9cb1b9b55d7868d9cc2d40795956f9a270ae30fd80b449c149ded2c343"
+  },
+  {
+    "path": "src/konductor/agent/evaluation.py",
+    "sha256": "9491d38475a8f16835d9475c7b82e82d71a6fcb94054179804ac82c08b6eee64"
+  },
+  {
+    "path": "src/konductor/agent/gateway.py",
+    "sha256": "fea83f2074ff5a826872437e7a2758196c9fd9d802de2e3a25a62b20ec48249a"
+  },
+  {
+    "path": "src/konductor/agent/orchestration.py",
+    "sha256": "ec28dd73eceb60b31a556fbd12e8c5312ba306264937bdad74a5d5079ec81c7b"
+  },
+  {
+    "path": "src/konductor/agent/profiles.py",
+    "sha256": "c2657ae4e9077ba206f8166c3a578bd3cd97676dca5f0a858b90b8818fe65df8"
+  },
+  {
+    "path": "src/konductor/agent/proposals.py",
+    "sha256": "54da8259f99b5e1f8dc77fa610d33db3641ce0fd05d20a877eb0c366572b05a2"
+  },
+  {
+    "path": "src/konductor/agent/registry.py",
+    "sha256": "ad174811e919e6abdde3ebc8450b9f6d0c3ac3750d40b12e210d13477db8e004"
+  },
+  {
+    "path": "src/konductor/agent/remote.py",
+    "sha256": "15e5c96dcfc60d4d53278d4829c6cf42e8d198cb2d928b009ae8d51ec6a4fba8"
+  },
+  {
+    "path": "src/konductor/agent/repair.py",
+    "sha256": "13f39953f458dee8e7323a225adae0f3f8e9ffca8d34874b7198b9a7de3443d7"
+  },
+  {
+    "path": "src/konductor/bootstrap.py",
+    "sha256": "326a2e379234e32cae4f580f410539f0687cea08b30b99c9ac6385dde7dc1c9f"
+  },
+  {
+    "path": "src/konductor/contracts/__init__.py",
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "path": "src/konductor/contracts/abi.py",
+    "sha256": "ed4c9a1f371601e864e6d88a668283c1f7e8c9ab1d3917083807bc447541d861"
+  },
+  {
+    "path": "src/konductor/contracts/budgets.py",
+    "sha256": "281379d5cfa331b8e3403a9a758a763669fe2af0c0b754cfd44693cc5453eceb"
+  },
+  {
+    "path": "src/konductor/contracts/canonical.py",
+    "sha256": "24084fe23e24c65a32f84a3a6eb95fc49575f8adce5ee0c9636891b093adbabc"
+  },
+  {
+    "path": "src/konductor/contracts/errors.py",
+    "sha256": "0f30b3f19707f600df6e806fa02431a965c650e37de155479dc2dfb9a7683158"
+  },
+  {
+    "path": "src/konductor/contracts/ids.py",
+    "sha256": "38d9b02aabecdc373b6bad8860bd1dace88f2f127336366e511ae610ae58cac5"
+  },
+  {
+    "path": "src/konductor/contracts/projections.py",
+    "sha256": "f855d3ae30e74ededf5f518d7b94af6d73fc7eb514f924348fa692bd13c02b4f"
+  },
+  {
+    "path": "src/konductor/contracts/records.py",
+    "sha256": "892d1bb4cd0fc3877111aadd872ddf24b830a70005050e49523a457cbe497aec"
+  },
+  {
+    "path": "src/konductor/contracts/states.py",
+    "sha256": "f1827634c51446927fd85e8f566a06a25b51e599a56e527533e91914a202731b"
+  },
+  {
+    "path": "src/konductor/domain/__init__.py",
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "path": "src/konductor/domain/channels.py",
+    "sha256": "433af23e8952394adc47efdb9d425e9302b695eafb4b25ee71181c450e78bcf7"
+  },
+  {
+    "path": "src/konductor/domain/models.py",
+    "sha256": "5aa33afb065b76a33dc86e3345bb935f795108522bdbf34a38604e4f67e4df9c"
+  },
+  {
+    "path": "src/konductor/hands/__init__.py",
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "path": "src/konductor/hands/approval_gate.py",
+    "sha256": "effd52473f217a30c96a00a09ac14d7e5550682f60e4d87516de2cbbc3a1158d"
+  },
+  {
+    "path": "src/konductor/hands/compensation.py",
+    "sha256": "f7f0a6cba33872b5374ae3ca5408b38b19f509a5bc46a8feb3fc7e62f9e9e08b"
+  },
+  {
+    "path": "src/konductor/hands/mediation.py",
+    "sha256": "d0bea220eeda359975673996d13b32b0e5de150e78f36672ef606a09070fc072"
+  },
+  {
+    "path": "src/konductor/hands/registry.py",
+    "sha256": "963fc82e22f961d5b24b7ecd2380f751da67a2f1f7ff4e17e33db0336208c095"
+  },
+  {
+    "path": "src/konductor/hands/service.py",
+    "sha256": "3f4e4671569a53c020718e680f23a2509af7c54a3aacb72bcc077ba73237b6e7"
+  },
+  {
+    "path": "src/konductor/kernel/__init__.py",
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "path": "src/konductor/kernel/cancellation.py",
+    "sha256": "4032b5209f240657f6bc4c60225d898791ba14ffd098d542092026055a3da317"
+  },
+  {
+    "path": "src/konductor/kernel/commit.py",
+    "sha256": "2cd6e827e7dff08cb5ab04073fd16a7849c3d26a431e2cc05f7d6ab2decd25f4"
+  },
+  {
+    "path": "src/konductor/kernel/forks.py",
+    "sha256": "9aacb5508526e387d9631a1fe5be6fc4248688cc1ba59dbed85f806d4efd73df"
+  },
+  {
+    "path": "src/konductor/kernel/interrupts.py",
+    "sha256": "23241a9068ff01557411c511e63fb0f9acc64596c61ee845c66d6d0a7f453def"
+  },
+  {
+    "path": "src/konductor/kernel/journal.py",
+    "sha256": "5d5a26590d8e286d7173c1b15dbec3fb3a50e22387962a7eae89bea73a3966f4"
+  },
+  {
+    "path": "src/konductor/kernel/plan_service.py",
+    "sha256": "f512aea93bec915f66810a4c0844bd9cbea5c969d959584010adfeba59c85efa"
+  },
+  {
+    "path": "src/konductor/kernel/planner.py",
+    "sha256": "d15202123c5ce21bc4120bd9b46e2de12604c5bb4a92c6edb70fe54d1eba0ad9"
+  },
+  {
+    "path": "src/konductor/kernel/recovery.py",
+    "sha256": "09e02c67cc22c9d332fd540ede87d67be25670638c42d71874c2a55d6c7c26df"
+  },
+  {
+    "path": "src/konductor/kernel/reducer.py",
+    "sha256": "7cb9f77596dd6906d3b5a18e3f5a6bee45b471b420443e42e9a3c3445beae93c"
+  },
+  {
+    "path": "src/konductor/kernel/reductions.py",
+    "sha256": "d16db42912df408e21d50bde1361c7e917c6a87e2a6a8c025ace6d73e3647b25"
+  },
+  {
+    "path": "src/konductor/kernel/repair_service.py",
+    "sha256": "2aee5316898bea9f32fcd971a0a44c569201171bd048e1cb76a98490816b1ac4"
+  },
+  {
+    "path": "src/konductor/kernel/reservations.py",
+    "sha256": "5757ba7fda13eb921403026a9918f59b4f0e1ab1349e0887d33abca632d46550"
+  },
+  {
+    "path": "src/konductor/kernel/retries.py",
+    "sha256": "f28758b874df859a3bc0e8d86594d4db71918ca1c1731549bc9e20da7ada7abf"
+  },
+  {
+    "path": "src/konductor/kernel/scheduler.py",
+    "sha256": "15a7a9dc85c05dc04113179d231c8415af642fc6af05ab2342b4f52a90d06b42"
+  },
+  {
+    "path": "src/konductor/kernel/service.py",
+    "sha256": "65b4cff060aeae38f97e9262ee6d586f05d47d8226bbb97f30b09223b5e8a980"
+  },
+  {
+    "path": "src/konductor/kernel/subruns.py",
+    "sha256": "2a3ddd17278b162603a798e2a239e22bfa90181865e5de72b6eaf62add801a5d"
+  },
+  {
+    "path": "src/konductor/kernel/transitions.py",
+    "sha256": "240d02cccf2881e4a0e82aa5e200e0069617b17ec54597f3d29077c56befa66b"
+  },
+  {
+    "path": "src/konductor/kernel/worker.py",
+    "sha256": "facc3aed7f4e1dd6992b27caa9872c8c7ce6f2d9d979d80f5cad2c82c075213c"
+  },
+  {
+    "path": "src/konductor/memory/__init__.py",
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "path": "src/konductor/memory/admission.py",
+    "sha256": "7d3eed834622aba7bda77c892e35ebe554766b7325b45001e2891cc11b6e915d"
+  },
+  {
+    "path": "src/konductor/memory/artifacts.py",
+    "sha256": "b9ad06750b423d0d549b33488aed69246f2d8e2f459c55fca56467010213d604"
+  },
+  {
+    "path": "src/konductor/memory/evidence.py",
+    "sha256": "f4f628f15b936e072ddeeea646cb92e0a42ffd6cd909cc3206a81d7b357a70ae"
+  },
+  {
+    "path": "src/konductor/memory/experience.py",
+    "sha256": "767fe1a0a5ca6fa47d0ff857588220f83098db237517fa8755addca18cfb599d"
+  },
+  {
+    "path": "src/konductor/memory/inbox.py",
+    "sha256": "3f984db906b2fffebe66f63a719687e14bde4f4e0ebbeff8ffad12483c3951b3"
+  },
+  {
+    "path": "src/konductor/memory/projection.py",
+    "sha256": "37992e5cfcf44417f6afcba8f7c17f91d1891615b5e3aa4d499ff5c7c69db4a9"
+  },
+  {
+    "path": "src/konductor/memory/retention.py",
+    "sha256": "5ea74501a3acff40e26c37ca4aadfd94703c881bf387ee6cec5e7e2049f07788"
+  },
+  {
+    "path": "src/konductor/ops/__init__.py",
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "path": "src/konductor/ops/backup.py",
+    "sha256": "cfbcb71945e9849837b85b5b0f9ad741f59fbad4a787cb4d1b3af20097f65545"
+  },
+  {
+    "path": "src/konductor/ops/benchmark.py",
+    "sha256": "36b37b3e0f1f52384d8ae603b315efc896b912a87f331bf94b0f0ee0d5c15ea3"
+  },
+  {
+    "path": "src/konductor/ops/cells.py",
+    "sha256": "dc6af321cb7035826572b0d9ff82b62ccf9afdb72f9af67f6669ccf41c000c42"
+  },
+  {
+    "path": "src/konductor/ops/circuit.py",
+    "sha256": "acc6481e72430f3bdc47b4ada95df712918b4c9a15ad5c42bcc4d4a8ac26a806"
+  },
+  {
+    "path": "src/konductor/ops/config.py",
+    "sha256": "2ec6c612f2278dbb1b952deffb951fac7791502535a3709bdc262fd5f17bbf02"
+  },
+  {
+    "path": "src/konductor/ops/faults.py",
+    "sha256": "b320b191c31a2221eb461686ce45e866acdf91e3b08d5de29d9ed9d1bc8b525b"
+  },
+  {
+    "path": "src/konductor/ops/health.py",
+    "sha256": "8b45741f79b7a3e1caa4d4c00d4a0325850212a2c7f642ea30c4a588c8c42217"
+  },
+  {
+    "path": "src/konductor/ops/maintenance.py",
+    "sha256": "a9229cea576eccc29dd4378f9bacd26d3811da69fe6682821e1b34a6c6d9ac69"
+  },
+  {
+    "path": "src/konductor/ops/pools.py",
+    "sha256": "ea32026811259ab31f39ab34fa0526e3c55561f2983f8352159ebf54cc3c7cbb"
+  },
+  {
+    "path": "src/konductor/ops/qualification.py",
+    "sha256": "160f790880006523c5869a70e1865cea694ee2bf98bbcda52528d73467114ece"
+  },
+  {
+    "path": "src/konductor/ops/quotas.py",
+    "sha256": "1743c3474c6eedce13cd4eae4c302ba63e93a082d26e49b72ced4662010f2fb6"
+  },
+  {
+    "path": "src/konductor/ops/release.py",
+    "sha256": "0ae06c7439e630c0c25822f9085009dddebf6439efb0420e99984710e5a09580"
+  },
+  {
+    "path": "src/konductor/ports/__init__.py",
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "path": "src/konductor/ports/interfaces.py",
+    "sha256": "2d939387176787c1529bc2b100a4a161a9362aabe3a8b5ac1749805b6ed1bbe0"
+  },
+  {
+    "path": "src/konductor/protocol/__init__.py",
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "path": "src/konductor/protocol/api.py",
+    "sha256": "6250cae95668bc63f662da0e0bd834f2db6fc4a223067161453e19a14814c8da"
+  },
+  {
+    "path": "src/konductor/protocol/auth.py",
+    "sha256": "88f1ebca464df1a62fdf83d94f5a1fc9c5f9634792e1bc6b4291c4d84f3c90bc"
+  },
+  {
+    "path": "src/konductor/protocol/cli.py",
+    "sha256": "1f6ce77e401e269c8ace7fe473c1b2dec79ff164731106f1efd5acd2e1b59f77"
+  },
+  {
+    "path": "src/konductor/protocol/client.py",
+    "sha256": "26e5547b1712ad10f2de2c4eca5b88375d3c6d25840c50ded1093dac55d8ed0e"
+  },
+  {
+    "path": "src/konductor/protocol/commands.py",
+    "sha256": "6f28e6bdc1e7567a9e09230a689bcf61dfb3bc64344bdc1dae21ad6fe6294951"
+  },
+  {
+    "path": "src/konductor/protocol/demo.py",
+    "sha256": "2bd98507d8a2b57799a1ea26fc5a27adb53f2511ed73033d0b4b1698dca5a006"
+  },
+  {
+    "path": "src/konductor/protocol/http_guard.py",
+    "sha256": "01b0ad6f1dbd398f35f832062d3a01849fecf99a860928f0dceb44713926036a"
+  },
+  {
+    "path": "src/konductor/protocol/serializers.py",
+    "sha256": "8257a83dac7f817ef2698d62e2b277de11f6cf1c0f076bc04bb902df61123d5e"
+  },
+  {
+    "path": "src/konductor/resources/001_initial.sql",
+    "sha256": "3bbcacf763d1e8e053f5395fb592dcc4198e6c548bfd80ae5bc08df32652913a"
+  },
+  {
+    "path": "src/konductor/resources/002_runtime_extensions.sql",
+    "sha256": "f5fc68eb8c3560cede44ead41f0730c0fbd13d6df12aab1cce798fd39fba8036"
+  },
+  {
+    "path": "src/konductor/resources/003_completion.sql",
+    "sha256": "84df882293a3f778a40516086c312688c0c947678808e8e8b77e65d930f34351"
+  },
+  {
+    "path": "src/konductor/resources/KONDUCTOR_ABI.schema.json",
+    "sha256": "7faddf8aa566f85d552637b48ad2ef500cdc88a1f8cf843344181d987e4bd06b"
+  },
+  {
+    "path": "src/konductor/resources/TRANSITIONS.json",
+    "sha256": "6766aadfa652bed91dbdb93a6341a05538b53b3aa239dd2b642c605c6e275975"
+  },
+  {
+    "path": "src/konductor/resources/__init__.py",
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "path": "src/konductor/web/__init__.py",
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "path": "src/konductor/web/app.js",
+    "sha256": "85538eae40dfd0c255f5cf93d56f10dd3f7b3439cb2b9532252c9436c87d93b3"
+  },
+  {
+    "path": "src/konductor/web/index.html",
+    "sha256": "01a1f6e4292364fe2905b6926aaeaf7bd5df6f9fcd779b37aefde6a4e69d84ff"
+  },
+  {
+    "path": "src/konductor/web/style.css",
+    "sha256": "7af321149d799d681c9dff5a69f6885c01915a2aec77d317e0f73b449ff8e518"
+  },
+  {
+    "path": "src/konductor/workflow/__init__.py",
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "path": "src/konductor/workflow/control.py",
+    "sha256": "bf71a2ab95806d581ba5bc77e693f0b959967280a24eb28612ddfc169f1a1cf4"
+  },
+  {
+    "path": "src/konductor/workflow/deterministic.py",
+    "sha256": "468aad94f2757319eb993c369bfee00058c5c2b871ee02aa4d00ebb3c7350953"
+  },
+  {
+    "path": "src/konductor/workflow/finalizer.py",
+    "sha256": "be0cae6e1590be5f65c758737cc3efa4dcd86db51f93ce234f835c1d11850615"
+  },
+  {
+    "path": "src/konductor/workflow/handoff.py",
+    "sha256": "51427be2c00323368c6baa933d53b3c854a6217ec65f298bcf79cedbc251d755"
+  },
+  {
+    "path": "src/konductor/workflow/loader.py",
+    "sha256": "733a24979ef5d3898fdadf74a3892dc95552ac4a79ed26f9b1a22fd652f88bbe"
+  },
+  {
+    "path": "src/konductor/workflow/local_catalog.py",
+    "sha256": "95ef55ddde207fb7c9023fab373ca0855845fe9c570ec31de07e67e5bf83d3e3"
+  },
+  {
+    "path": "src/konductor/workflow/node_executor.py",
+    "sha256": "1525f8a3e7ba673a272776c148b8f27d673df52a37c56e670d2b258bb7d3d38d"
+  },
+  {
+    "path": "src/konductor/workflow/patterns.py",
+    "sha256": "5176d5665cca1abe13b12682fad460cec6bf11c2121e339068b71be5fe8075cd"
+  },
+  {
+    "path": "src/konductor/workflow/registry.py",
+    "sha256": "0d2a2c3f1c94001bcdaf8cb1535b236cd33f67c2a3989a742e260f3826625aba"
+  },
+  {
+    "path": "src/konductor/workflow/router.py",
+    "sha256": "49b49a186135747d18178d43f221e2b3a79420a27f1d85d08b570b50c8aa807b"
+  },
+  {
+    "path": "src/konductor/workflow/validation.py",
+    "sha256": "c756656c152f62be9b59e54793039715d3033419b8c9fd23068eb427ede20f23"
+  },
+  {
+    "path": "tests/integration/test_completion_v03.py",
+    "sha256": "160d1815a0e6dd0492805326c98e423655c1cddb2a68ca800bc88e5e56c83d7d"
+  },
+  {
+    "path": "tests/integration/test_extended_runtime.py",
+    "sha256": "aac9c6c0f2b61e64748fe73c1cd11f95876f461a54144edda629ff5611ff7b1d"
+  },
+  {
+    "path": "tests/integration/test_local_runtime.py",
+    "sha256": "991fad0cb55b04ce9fcac203aa2b49eff9755367bc317bba8d17e4e568ca5d0e"
+  },
+  {
+    "path": "tests/integration/test_v04_live_local.py",
+    "sha256": "d94e315ee6cefcc7608b51f9c9c4c5d8f782d7a0145a44f37b269afba3c224be"
+  },
+  {
+    "path": "tests/qualification/conftest.py",
+    "sha256": "9db6a59369127d8b2c4dba51dfdc3acdc19d493bd9e342a8331f38b060006a93"
+  },
+  {
+    "path": "tests/qualification/test_q01_workflow.py",
+    "sha256": "cc3008b048dffa612246c143d0ef6183cfbb5f8ff6f5d88aea948cd9c94d6ad3"
+  },
+  {
+    "path": "tests/qualification/test_q02_guards.py",
+    "sha256": "194e8a5307e3a5f29969fb67ad66918ca0a49d58716e23c6ea973357cbb01604"
+  },
+  {
+    "path": "tests/qualification/test_q03_conflict.py",
+    "sha256": "6a13f4a513b09525e84334b42c243343eb1e599542e2e24f41c8e6013a1dd575"
+  },
+  {
+    "path": "tests/qualification/test_q04_reducer.py",
+    "sha256": "3f55a57a09ebf3e2d0f2b1e28314c5670f219538497dc56febf1a57201b892b7"
+  },
+  {
+    "path": "tests/qualification/test_q05_pending.py",
+    "sha256": "334efc47fe51672c1d5daf455030c8c54a20d48ada794a42dd6e6630b50e04e6"
+  },
+  {
+    "path": "tests/qualification/test_q06_replay.py",
+    "sha256": "46a5e24bbf327765539ba570005f30666f2359f313d80dc0532fbd3619a22357"
+  },
+  {
+    "path": "tests/qualification/test_q07_fork.py",
+    "sha256": "c4e36997c30de1383d87bc0701e4afa9727f1d8f528a94ab9a76b55f0cef4ea2"
+  },
+  {
+    "path": "tests/qualification/test_q08_receipt.py",
+    "sha256": "b8b128f9fad06941bd3d0ec2738c2c41d00494365547fe8ebda3b2d46e74d51f"
+  },
+  {
+    "path": "tests/qualification/test_q09_identity.py",
+    "sha256": "9aa6a2d8e6633e988ae2f4986251c3947c0fd478c32cae9210525b89838ce464"
+  },
+  {
+    "path": "tests/qualification/test_q10_lease.py",
+    "sha256": "c381cc9a22dd818acce052648ce23821cec91ff81e6d8d380cb10ff866c153c7"
+  },
+  {
+    "path": "tests/qualification/test_q11_budget.py",
+    "sha256": "d86dcedee9a00aa9114766d09532ee599038d6a243d8ed010de641aed2a01e16"
+  },
+  {
+    "path": "tests/qualification/test_q12_breaker.py",
+    "sha256": "b881e4fbb0989660a11392b596fa1c044f75fed0444795d42b10771309b4d716"
+  },
+  {
+    "path": "tests/qualification/test_q13_approval.py",
+    "sha256": "924adcbaaf1eb903ceb5426a3e4aee1005e4e161451a42c10389bcd67880504b"
+  },
+  {
+    "path": "tests/qualification/test_q14_revocation.py",
+    "sha256": "1266fefbb09ce018ca2bd1cdf1e590120cc73cfc6769a0e7c256c204890880e7"
+  },
+  {
+    "path": "tests/qualification/test_q15_injection.py",
+    "sha256": "1529626e4151e337cd94ad58130fa668236b0d0df156e35560cb7565cd8d8786"
+  },
+  {
+    "path": "tests/qualification/test_q16_scope.py",
+    "sha256": "5cba22dac951118b3a2eac8f124dce13f127de4778552dbb43d405c230de01f4"
+  },
+  {
+    "path": "tests/qualification/test_q17_blob.py",
+    "sha256": "01700bf6a206dc8ca0fff58c414d0eb15da64f21d59072bdc39536910470e0ff"
+  },
+  {
+    "path": "tests/qualification/test_q18_evidence.py",
+    "sha256": "d526b8a4eb0d44bfd3c394f5155b9b4cd4acbe1cacf114137d07a52f7a9b3fba"
+  },
+  {
+    "path": "tests/qualification/test_q19_cancel.py",
+    "sha256": "24d97a36f76b27dbba71daecc8c2515f35b36c527d64c8a7715e4259c6e4463e"
+  },
+  {
+    "path": "tests/qualification/test_q20_retention.py",
+    "sha256": "9d5a3af8ed329679f0dabd3557b519d75b62c825a74465174523ce51d1de11ab"
+  },
+  {
+    "path": "tests/qualification/test_q21_locale.py",
+    "sha256": "b23529f1aa7070d350e6d54672c664cb33fed2ead6fc20fadc06bda3daffb702"
+  },
+  {
+    "path": "tests/qualification/test_q22_reserved.py",
+    "sha256": "763b44a07c59723b53cdc92f2ce7b1e7419331387ca8f9594506d3ee89b98d1c"
+  },
+  {
+    "path": "tests/qualification/test_q23_version.py",
+    "sha256": "d56f186c540d36cfa3e5e4cd2ecb155806f5fedab2e6494d61538a0c20ac85ac"
+  },
+  {
+    "path": "tests/qualification/test_q24_egress.py",
+    "sha256": "f464edad829367faa074ba09ae235353ccc38b50f54c5fb32003c96180dce824"
+  },
+  {
+    "path": "tests/qualification/test_q25_projection.py",
+    "sha256": "722bd1a251c51536cf8e1ba3c3d7561c187173100ce0b03c1fea39714cccbfd9"
+  },
+  {
+    "path": "tests/qualification/test_q26_contract_gate.py",
+    "sha256": "fd890986ac36e7be7372e4df06368cb7f4541a8688cab28d64eb49e2f10cc0da"
+  },
+  {
+    "path": "tests/qualification/test_q27_sdk.py",
+    "sha256": "1073f8efe7a66d8f50d7cd87bf5924a73cda3b0d516ce4feff4cbd837a2280d2"
+  },
+  {
+    "path": "tests/qualification/test_q28_canonical.py",
+    "sha256": "3c5628de9be99b6d2235e3cfd740334d6dcb42b47648a43120d0618ac75a197b"
+  },
+  {
+    "path": "tests/qualification/test_q29_restore.py",
+    "sha256": "b66743e75db7a616b7a42ac2cadb14cb6376cd45e5256eba0d38d081bcb10528"
+  },
+  {
+    "path": "tests/qualification/test_q30_fairness.py",
+    "sha256": "c81c9a954137226940f3087d1118d779471e1c0b30a36ed708b41eaa251b82aa"
+  },
+  {
+    "path": "tests/qualification/test_q31_policy.py",
+    "sha256": "6351db1c92d3475bc0af4fa00cfd6abb13048d36b5452707162d3767e44ffc74"
+  },
+  {
+    "path": "tests/qualification/test_q32_sandbox.py",
+    "sha256": "9d2f1014534a5c60ac567467bcf9c6959b6f50d248d1d5ce525d8a2929fcab35"
+  },
+  {
+    "path": "tests/qualification/test_q33_catalog.py",
+    "sha256": "1691536d44fa5b632de3bfdc192eb50e21225e655b8577f3f7777f7964f80d21"
+  },
+  {
+    "path": "tests/qualification/test_q34_memory.py",
+    "sha256": "c94d7b8ef6725c4d07d069c4e762cbf13ff198363a11d940fa10489802d6016c"
+  },
+  {
+    "path": "tests/qualification/test_q35_console.py",
+    "sha256": "d1210aa882a8dc94aa018f6244a243c130e4136cfa8330217e1ad959ecddea9b"
+  },
+  {
+    "path": "tests/qualification/test_q36_migration.py",
+    "sha256": "dbb67b33b91608f2c65aec13c75871b820524cb547ed5cfd1090fe5410146471"
+  },
+  {
+    "path": "tests/qualification/test_q37_backpressure.py",
+    "sha256": "da6a717cc4d9eccf164f9d28103151a5d423e69bdf2fb1ecabe7f57cc9b063f4"
+  },
+  {
+    "path": "tests/qualification/test_q38_modes.py",
+    "sha256": "def73d950b2e57185aac09368c77988406c603f3d0bd98520dcb49f6e60dabd8"
+  },
+  {
+    "path": "tests/qualification/test_q39_redaction.py",
+    "sha256": "3322abae42c60f366c3297c341598a2a76c96462f93776c45b0a47f17f1ad85a"
+  },
+  {
+    "path": "tests/qualification/test_q40_compensation.py",
+    "sha256": "7a2602bf5181b966a89fd94749d61ed86df7323e3cfb3d5d924bbc51afca29fa"
+  },
+  {
+    "path": "tests/unit/test_completion_v03.py",
+    "sha256": "67b634c869d6ee22a76c0dc52046c631efd72293c778a52458d8c0469147fc9e"
+  },
+  {
+    "path": "tests/unit/test_contracts.py",
+    "sha256": "d4d3ac7cafdf5f9476c1dc314e4b1ce389dd78bb577c2c01905ea1cee2218285"
+  },
+  {
+    "path": "tests/unit/test_import_boundaries.py",
+    "sha256": "fb4d8ae97403cbc01d1c7d03c987d04e3356aa9ed7c03ec88276d9fdb2a6ee69"
+  },
+  {
+    "path": "tests/unit/test_v04_components.py",
+    "sha256": "994a6c8a5caad6d9b2be3797d6b5899ac18fd6e10dadbf36658927629126d50d"
+  },
+  {
+    "path": "workflows/audit-docs/workflow.json",
+    "sha256": "12cbdd74589425343356aa0683ea7140ec7985b67641373c35bc012119e35081"
+  }
+]

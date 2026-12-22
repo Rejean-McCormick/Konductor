@@ -1,0 +1,24 @@
+name: Deferred qualification
+on:
+  workflow_dispatch:
+jobs:
+  local:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: python -m pip install -e ".[dev,http,auth]"
+      - run: python -m compileall -q src tests scripts
+      - run: python -m pytest -q -m "not live and not postgres and not load and not sandbox_real" --junitxml=qualification.xml
+      - run: konductor ops benchmark --repetitions 5 > benchmark.json
+      - run: python scripts/release_manifest.py --output evidence-build
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: local-qualification-candidate
+          path: |
+            qualification.xml
+            benchmark.json
+            evidence-build/

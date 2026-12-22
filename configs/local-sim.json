@@ -1,0 +1,1 @@
+{"profile":"local-sim","bind":"127.0.0.1","port":8765,"provider":"fake","external_effects":false,"lease_seconds":60}

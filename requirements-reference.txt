@@ -1,0 +1,4 @@
+# Ranges for first implementation; NOT a lockfile. Generate and qualify exact locks next phase.
+jsonschema>=4.18,<5
+fastapi>=0.110,<1
+uvicorn>=0.27,<1
