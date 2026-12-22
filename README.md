@@ -1,84 +1,84 @@
 # Konductor
 
-**Moteur universel d'intelligence artificielle agentique, durable, adaptatif et gouverné.**
+**Universal, durable, adaptive, and governed agentic AI engine.**
 
-Konductor transforme une mission en travail vérifiable. Il orchestre le raisonnement, les modèles, les agents, les outils, les workflows, les connaissances et les contributions humaines à travers un noyau d'exécution propre, indépendant des fournisseurs et des frameworks. Les agents disposent d'une autonomie bornée : ils proposent, élaborent et agissent sous mandat ; le noyau autorise, ordonne, enregistre, vérifie et reprend.
+Konductor transforms a mission into verifiable work. It orchestrates reasoning, models, agents, tools, workflows, knowledge, and human contributions through its own execution kernel, independent of providers and frameworks. Agents operate with bounded autonomy: they propose, plan, and act within a mandate; the kernel authorizes, sequences, records, verifies, and resumes execution.
 
-> **Architecture de référence v2.0 — spécification complète du système cible.** Ce README décrit le fonctionnement normatif du produit achevé, pas son état de livraison. L'état factuel du dépôt et les preuves disponibles sont consignés dans [État de réalisation](docs/statut/ETAT_REALISATION.md).
+> **Reference architecture v2.0 — complete specification of the target system.** This README describes the normative behavior of the finished product, not its delivery status. The actual state of the repository and available evidence are documented in [Implementation Status](docs/statut/ETAT_REALISATION.md).
 
-## Capacités du système
+## System Capabilities
 
-- Exécution déterministe, invocation simple, workflow hybride, agent autonome borné ou équipe adaptative.
-- Workflows typés, versionnés, composables et extensibles, plans dynamiques et sous-runs isolés.
-- Noyau transactionnel : journal des transitions, checkpoints, reprise, rejeu sans effets, branches, annulation et récupération.
-- Médiation de tous les appels modèles/outils, approbations liées aux effets, isolation, contrôles d'accès, budgets et traçabilité.
-- Gestion du contexte, connaissance et expérience avec provenance, artefacts immuables, validation et apprentissage gouverné.
-- Évaluation contractuelle des résultats, réparation bornée et finalisation fondée sur les preuves.
-- Interfaces CLI, API, SDK et console opérateur ; intégration via ports indépendants et profils propriétaires.
-- Fonctionnement autonome local ou déploiement partagé, évolutif, isolé par tenant et observable.
-- Langues indépendantes de l'identité, des décisions et des contrats.
+- Deterministic execution, single model invocation, hybrid workflows, bounded autonomous agents, and adaptive teams.
+- Typed, versioned, composable, and extensible workflows, dynamic plans, and isolated sub-runs.
+- Transactional kernel: transition journal, checkpoints, resumption, side-effect-free replay, branching, cancellation, and recovery.
+- Mediation of all model and tool calls, effect-bound approvals, isolation, access controls, budgets, and traceability.
+- Context, knowledge, and experience management with provenance, immutable artifacts, validation, and governed learning.
+- Contract-based evaluation of results, bounded repair, and evidence-based finalization.
+- CLI, API, SDK, and operator console; integration through independent ports and proprietary profiles.
+- Standalone local operation or scalable, observable, tenant-isolated shared deployment.
+- Language-independent identities, decisions, and contracts.
 
 ## Architecture
 
 ```mermaid
 flowchart TB
-  Client[Utilisateur ou système] --> P[Protocol]
-  P --> K[Kernel Konductor]
+  Client[User or system] --> P[Protocol]
+  P --> K[Konductor Kernel]
   K --> W[Workflow]
-  W --> A[Agent et model gateway]
+  W --> A[Agent and model gateway]
   A --> W
   W --> K
-  K --> H[Hands / effets]
+  K --> H[Hands / effects]
   H --> K
-  K <--> M[Mémoire et artefacts]
-  K --> O[Observabilité / opérateur]
-  P --> G[Autorité et politique]
+  K <--> M[Memory and artifacts]
+  K --> O[Observability / operator]
+  P --> G[Authority and policy]
   K --> G
   A --> G
   H --> G
   M --> G
 ```
 
-Les six plans fonctionnels restent séparés. La sécurité, la politique, l'évaluation, la traçabilité et l'observabilité traversent les six plans. Un seul propriétaire logique commet les transitions : **le Kernel Konductor**. Les composants sous-jacents peuvent être remplacés sans déplacer l'autorité ni modifier les contrats publics.
+The six functional planes remain separate. Security, policy, evaluation, traceability, and observability span all six planes. Only one logical owner commits transitions: **the Konductor Kernel**. Underlying components can be replaced without transferring authority or changing public contracts.
 
-### Niveau d'agentivité
+### Levels of Agency
 
-| Mode | Mécanisme |
+| Mode | Mechanism |
 |---|---|
-| D0 | Fonction déterministe |
-| D1 | Modèle spécialisé |
-| D2 | Workflow hybride |
-| D3 | Agent autonome borné |
-| D4 | Équipe d'agents ou sous-workflows |
+| D0 | Deterministic function |
+| D1 | Specialized model |
+| D2 | Hybrid workflow |
+| D3 | Bounded autonomous agent |
+| D4 | Agent team or sub-workflows |
 
-Le moteur choisit le mode minimal admissible suffisant pour la mission ; l'agentivité n'est pas synonyme de risque ni d'autorisation.
+The engine selects the lowest admissible level sufficient to accomplish the mission. Agency is not synonymous with risk or authorization.
 
-## Documentation officielle
+## Official Documentation
 
-Le [point d'entrée de la référence d'architecture](docs/architecture/00_REFERENCE.md) est le document principal. Il donne accès à tous les contrats normatifs. Le [glossaire](docs/architecture/15_GLOSSAIRE.md) établit le vocabulaire commun.
+The [architecture reference entry point](docs/architecture/00_REFERENCE.md) is the primary document. It provides access to all normative contracts. The [glossary](docs/architecture/15_GLOSSAIRE.md) establishes a common vocabulary.
 
-- [Architecture et décisions](docs/architecture/02_ARCHITECTURE.md)
-- [Runtime durable](docs/architecture/03_RUNTIME_DURABLE.md)
-- [Agentivité, contexte et évaluation](docs/architecture/04_AGENTIVITE_ET_QUALITE.md)
-- [Sécurité et intégration kOA](docs/architecture/05_SECURITE_ET_ECOSYSTEME.md)
-- [Contrats et qualification](docs/architecture/06_CONTRATS_ET_QUALIFICATION.md)
-- [Protocoles et interfaces](docs/architecture/07_PROTOCOL_ET_CONTRATS.md)
-- [Workflows et SDK](docs/architecture/08_WORKFLOWS_ET_EXTENSION.md)
-- [Modèles, mémoire et données](docs/architecture/09_DONNEES_ET_MODELES.md)
-- [Opérations, déploiements et SLO](docs/architecture/10_EXPLOITATION.md)
-- [Console et parcours opérateur](docs/architecture/11_CONSOLE_OPERATEUR.md)
-- [Interopérabilité et cas de référence](docs/architecture/12_INTEROPERABILITE_ET_CAS.md)
-- [Architecture multilingue](docs/MULTILINGUE_ARCHITECTURE.md)
-- [Consignes des assistants](AGENTS.md) · [État de réalisation](docs/statut/ETAT_REALISATION.md)
+- [Architecture and decisions](docs/architecture/02_ARCHITECTURE.md)
+- [Durable runtime](docs/architecture/03_RUNTIME_DURABLE.md)
+- [Agentic execution, context, and evaluation](docs/architecture/04_AGENTIVITE_ET_QUALITE.md)
+- [Security and kOA integration](docs/architecture/05_SECURITE_ET_ECOSYSTEME.md)
+- [Contracts and qualification](docs/architecture/06_CONTRATS_ET_QUALIFICATION.md)
+- [Protocols and interfaces](docs/architecture/07_PROTOCOL_ET_CONTRATS.md)
+- [Workflows and SDK](docs/architecture/08_WORKFLOWS_ET_EXTENSION.md)
+- [Models, memory, and data](docs/architecture/09_DONNEES_ET_MODELES.md)
+- [Operations, deployments, and SLOs](docs/architecture/10_EXPLOITATION.md)
+- [Operator console and workflows](docs/architecture/11_CONSOLE_OPERATEUR.md)
+- [Interoperability and reference use cases](docs/architecture/12_INTEROPERABILITE_ET_CAS.md)
+- [Multilingual architecture](docs/MULTILINGUE_ARCHITECTURE.md)
+- [AI assistant instructions](AGENTS.md) · [Implementation status](docs/statut/ETAT_REALISATION.md)
 
-## Construire Konductor avec une IA
+## Building Konductor with AI
 
-Le [kit d’implémentation](docs/implementation/00_START_HERE.md) transforme l’architecture en plan de codage complet : 48 tickets dépendants, structure des modules, signatures, schémas ABI et machines d’états, tables et transactions, algorithmes, fixtures et tests de qualification. Lire [AGENTS.md](AGENTS.md), choisir le premier ticket admissible du [backlog](docs/implementation/tracking/BACKLOG.json), mettre à jour [l’état de suivi](docs/implementation/tracking/STATE.json) après preuves réelles. Le kit est un support de construction, pas une application déjà codée.
+The [implementation kit](docs/implementation/00_START_HERE.md) translates the architecture into a comprehensive coding plan: 48 interdependent tickets, module structure, signatures, ABI schemas and state machines, tables and transactions, algorithms, fixtures, and qualification tests. Read [AGENTS.md](AGENTS.md), select the first eligible ticket from the [backlog](docs/implementation/tracking/BACKLOG.json), and update the [tracking state](docs/implementation/tracking/STATE.json) once actual evidence is available. The kit is a construction guide, not an already implemented application.
 
-## Identité et indépendance
+## Identity and Independence
 
-Konductor s'inspire de LangGraph, CrewAI, AG2, MetaGPT, Microsoft Agent Framework, Nexussy, SwarmCraft et des principes de systems engineering. Il définit ses propres contrats de mission, run, workflow, state, tool, artifact et evidence. Un provider de modèles, un connecteur, une bibliothèque de graphe ou un moteur durable tiers ne constitue jamais l'autorité sur une mission.
+Konductor draws inspiration from LangGraph, CrewAI, AG2, MetaGPT, Microsoft Agent Framework, Nexussy, SwarmCraft, and systems engineering principles. It defines its own contracts for missions, runs, workflows, states, tools, artifacts, and evidence. A model provider, connector, graph library, or third-party durable execution engine never holds authority over a mission.
 
-Konductor peut être intégré à kOA sans remplacer Orgo (travail métier), Interaction Kernel (interopérabilité), Konfid (sécurité et autorité), diK (lexique et identités) ou Spek (réalisation éditoriale). Les interactions sont adaptables, versionnées, et ne sont jamais implicitement autorisées.
+Konductor can be integrated into kOA without replacing Orgo (business work), Interaction Kernel (interoperability), Konfid (security and authority), diK (lexicon and identities), or Spek (editorial production). Interactions are adaptable, versioned, and never implicitly authorized.
 
-Les inspirations et sources sont documentées dans [ACKNOWLEDGEMENTS](ACKNOWLEDGEMENTS.md) et [Sources](docs/architecture/14_SOURCES.md). Les conceptions antérieures sont conservées sous [docs/historique](docs/historique/README.md).
+Inspirations and sources are documented in [ACKNOWLEDGEMENTS](ACKNOWLEDGEMENTS.md) and [Sources](docs/architecture/14_SOURCES.md). Earlier designs are preserved in [docs/historique](docs/historique/README.md).
