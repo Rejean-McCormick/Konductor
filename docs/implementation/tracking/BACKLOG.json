@@ -1,0 +1,1628 @@
+{
+  "schema_version": "2.0",
+  "description": "Backlog de construction (documentation, pas preuve)",
+  "tasks": [
+    {
+      "id": "K001",
+      "title": "Bootstrap du dépôt et ADR de pile",
+      "depends_on": [],
+      "owner": "ops",
+      "target_paths": [
+        "pyproject.toml",
+        "requirements/",
+        "configs/local-sim.*",
+        "src/konductor/__init__.py",
+        "docs/adr/"
+      ],
+      "read_docs": [
+        "01_PROFIL_TECHNIQUE.md",
+        "10_PROTOCOLE_TRAVAIL_IA.md"
+      ],
+      "deliverables": [
+        "inspect checkout et préserver modifications",
+        "créer package, dev lock, outils, profil fake-only",
+        "ADR technique et commandes reproductibles"
+      ],
+      "acceptance": [
+        "install local vérifié",
+        "lint/type/pytest smoke",
+        "aucune requête modèle/outillage réel"
+      ],
+      "qualification_ids": [],
+      "initial_status": "TODO"
+    },
+    {
+      "id": "K002",
+      "title": "Architecture modulaire et ports",
+      "depends_on": [
+        "K001"
+      ],
+      "owner": "contracts",
+      "target_paths": [
+        "src/konductor/contracts/",
+        "src/konductor/domain/",
+        "src/konductor/ports/",
+        "tests/unit/test_import_boundaries.py"
+      ],
+      "read_docs": [
+        "02_STRUCTURE_CODE.md",
+        "04_ABI_ET_CONTRATS.md"
+      ],
+      "deliverables": [
+        "protocols typed et dependency rules",
+        "composition root minimal"
+      ],
+      "acceptance": [
+        "test import interdit agent→DB et domain→adapters",
+        "aucun stub présenté comme runtime actif"
+      ],
+      "qualification_ids": [],
+      "initial_status": "TODO"
+    },
+    {
+      "id": "K003",
+      "title": "Identifiants, canonicalisation et erreurs",
+      "depends_on": [
+        "K002"
+      ],
+      "owner": "contracts",
+      "target_paths": [
+        "src/konductor/contracts/ids.py",
+        "src/konductor/contracts/canonical.py",
+        "src/konductor/contracts/errors.py",
+        "tests/contracts/"
+      ],
+      "read_docs": [
+        "04_ABI_ET_CONTRATS.md",
+        "../architecture/07_PROTOCOL_ET_CONTRATS.md"
+      ],
+      "deliverables": [
+        "JCS projection versionnée, SHA256, IDs, UTC, enums, errors",
+        "golden vectors complets RFC"
+      ],
+      "acceptance": [
+        "vectors fournis reproduits",
+        "champs ordre canonique",
+        "entrées non sûres refusées",
+        "codes indépendants locale"
+      ],
+      "qualification_ids": [
+        "Q21",
+        "Q28"
+      ],
+      "initial_status": "TODO"
+    },
+    {
+      "id": "K004",
+      "title": "ABI typée et schemas distribués",
+      "depends_on": [
+        "K003"
+      ],
+      "owner": "contracts",
+      "target_paths": [
+        "src/konductor/contracts/abi.py",
+        "src/konductor/contracts/envelopes.py",
+        "contracts/",
+        "tests/contracts/"
+      ],
+      "read_docs": [
+        "04_ABI_ET_CONTRATS.md",
+        "../architecture/06_CONTRATS_ET_QUALIFICATION.md"
+      ],
+      "deliverables": [
+        "typed validation, schema refs, public client command séparée, distribution schema avec hash"
+      ],
+      "acceptance": [
+        "parité schema/model",
+        "fixtures positives et négatives",
+        "unknown reserved fields refusés",
+        "major incompatibles refusées"
+      ],
+      "qualification_ids": [
+        "Q02",
+        "Q22",
+        "Q28"
+      ],
+      "initial_status": "TODO"
+    },
+    {
+      "id": "K005",
+      "title": "Machines d'état et gardes pures",
+      "depends_on": [
+        "K004"
+      ],
+      "owner": "domain",
+      "target_paths": [
+        "src/konductor/contracts/states.py",
+        "src/konductor/domain/runs.py",
+        "src/konductor/domain/tasks.py",
+        "src/konductor/domain/effects.py",
+        "tests/unit/"
+      ],
+      "read_docs": [
+        "06_ALGORITHMES.md",
+        "../architecture/03_RUNTIME_DURABLE.md"
+      ],
+      "deliverables": [
+        "transition guard registry et tables",
+        "test property based sequences"
+      ],
+      "acceptance": [
+        "terminal ne reprend pas",
+        "illégales refusées",
+        "UNKNOWN ne redéclenche pas",
+        "conditions hard avant SUCCEEDED"
+      ],
+      "qualification_ids": [
+        "Q02",
+        "Q18",
+        "Q19",
+        "Q40"
+      ],
+      "initial_status": "TODO"
+    },
+    {
+      "id": "K006",
+      "title": "Configuration, fakes et contrôles de profil",
+      "depends_on": [
+        "K004"
+      ],
+      "owner": "ops",
+      "target_paths": [
+        "src/konductor/ops/config.py",
+        "src/konductor/adapters/fake/",
+        "src/konductor/bootstrap.py",
+        "configs/"
+      ],
+      "read_docs": [
+        "01_PROFIL_TECHNIQUE.md",
+        "../architecture/10_EXPLOITATION.md"
+      ],
+      "deliverables": [
+        "fake clock/ids/policy/provider/tools, défaut local-sim, profil validé"
+      ],
+      "acceptance": [
+        "réseau non requis",
+        "profile invalide refuse",
+        "real tools disable",
+        "fake clock contrôlable"
+      ],
+      "qualification_ids": [],
+      "initial_status": "TODO"
+    },
+    {
+      "id": "K007",
+      "title": "SQLite et migrations initiales",
+      "depends_on": [
+        "K004",
+        "K005",
+        "K006"
+      ],
+      "owner": "adapters/store",
+      "target_paths": [
+        "src/konductor/adapters/store/sqlite.py",
+        "migrations/",
+        "tests/integration/test_sqlite_store.py"
+      ],
+      "read_docs": [
+        "05_STOCKAGE_TRANSACTIONS.md"
+      ],
+      "deliverables": [
+        "tables et indexes tenant-scoped",
+        "Tx atomic rollback",
+        "FK"
+      ],
+      "acceptance": [
+        "schema migration clean/reopen",
+        "CAS",
+        "isolation composite keys",
+        "rollback injection"
+      ],
+      "qualification_ids": [
+        "Q03",
+        "Q05",
+        "Q16"
+      ],
+      "initial_status": "TODO"
+    },
+    {
+      "id": "K008",
+      "title": "Journal et checkpoints",
+      "depends_on": [
+        "K007"
+      ],
+      "owner": "kernel",
+      "target_paths": [
+        "src/konductor/kernel/checkpoints.py",
+        "src/konductor/kernel/commit.py",
+        "tests/integration/"
+      ],
+      "read_docs": [
+        "05_STOCKAGE_TRANSACTIONS.md",
+        "06_ALGORITHMES.md"
+      ],
+      "deliverables": [
+        "append strict sequence, state hash, commit atomic, checkpoint"
+      ],
+      "acceptance": [
+        "reopen hash",
+        "conflict sequence",
+        "crash avant/après atomic commit"
+      ],
+      "qualification_ids": [
+        "Q05",
+        "Q06"
+      ],
+      "initial_status": "TODO"
+    },
+    {
+      "id": "K009",
+      "title": "Admission et idempotence commandes",
+      "depends_on": [
+        "K008",
+        "K006"
+      ],
+      "owner": "kernel",
+      "target_paths": [
+        "src/konductor/kernel/admission.py",
+        "src/konductor/kernel/commands.py",
+        "tests/integration/"
+      ],
+      "read_docs": [
+        "04_ABI_ET_CONTRATS.md",
+        "06_ALGORITHMES.md"
+      ],
+      "deliverables": [
+        "T1 command dedup, mandate effective, manifest pinned"
+      ],
+      "acceptance": [
+        "duplicate ack same digest",
+        "changed digest conflict",
+        "principal derived",
+        "deny scope"
+      ],
+      "qualification_ids": [
+        "Q09",
+        "Q16",
+        "Q22",
+        "Q23"
+      ],
+      "initial_status": "TODO"
+    },
+    {
+      "id": "K010",
+      "title": "Workflow compiler et catalogue",
+      "depends_on": [
+        "K004",
+        "K005"
+      ],
+      "owner": "workflow",
+      "target_paths": [
+        "src/konductor/kernel/compiler.py",
+        "src/konductor/workflow/registry.py",
+        "workflows/",
+        "tests/unit/"
+      ],
+      "read_docs": [
+        "02_STRUCTURE_CODE.md",
+        "../architecture/08_WORKFLOWS_ET_EXTENSION.md"
+      ],
+      "deliverables": [
+        "versioned WorkflowSpec, valid edges, bounds, channels, caps, stop rules"
+      ],
+      "acceptance": [
+        "cycle non borné refusé",
+        "manifest hash and pin",
+        "path incompatible rejected"
+      ],
+      "qualification_ids": [
+        "Q02",
+        "Q23",
+        "Q33"
+      ],
+      "initial_status": "TODO"
+    },
+    {
+      "id": "K011",
+      "title": "Channels et reducers",
+      "depends_on": [
+        "K008",
+        "K010"
+      ],
+      "owner": "kernel",
+      "target_paths": [
+        "src/konductor/domain/channels.py",
+        "src/konductor/kernel/reducer.py",
+        "tests/unit/"
+      ],
+      "read_docs": [
+        "../architecture/03_RUNTIME_DURABLE.md",
+        "06_ALGORITHMES.md"
+      ],
+      "deliverables": [
+        "pure reducer registry, ordered writes, single-writer guard"
+      ],
+      "acceptance": [
+        "conflict detection",
+        "all permutations same hash when canonical merge",
+        "no side effects"
+      ],
+      "qualification_ids": [
+        "Q03",
+        "Q04"
+      ],
+      "initial_status": "TODO"
+    },
+    {
+      "id": "K012",
+      "title": "Plan et DAG initial",
+      "depends_on": [
+        "K009",
+        "K010"
+      ],
+      "owner": "kernel",
+      "target_paths": [
+        "src/konductor/kernel/planner.py",
+        "src/konductor/domain/tasks.py",
+        "tests/unit/"
+      ],
+      "read_docs": [
+        "07_AGENTIVITE_IMPLEMENTATION.md",
+        "../architecture/08_WORKFLOWS_ET_EXTENSION.md"
+      ],
+      "deliverables": [
+        "TaskSpec, dependency validations and eligible-ready set"
+      ],
+      "acceptance": [
+        "acyclic, depth/fanout cap",
+        "committed task immutable",
+        "scope no expansion"
+      ],
+      "qualification_ids": [
+        "Q02",
+        "Q11",
+        "Q23"
+      ],
+      "initial_status": "TODO"
+    },
+    {
+      "id": "K013",
+      "title": "Budget et réservations atomiques",
+      "depends_on": [
+        "K007",
+        "K009",
+        "K012"
+      ],
+      "owner": "kernel",
+      "target_paths": [
+        "src/konductor/kernel/reservations.py",
+        "src/konductor/contracts/budgets.py",
+        "tests/integration/"
+      ],
+      "read_docs": [
+        "05_STOCKAGE_TRANSACTIONS.md",
+        "06_ALGORITHMES.md"
+      ],
+      "deliverables": [
+        "ledger budgets parent/child, multi-unit reserve/settle/unknown"
+      ],
+      "acceptance": [
+        "parallel race no admitted overrun",
+        "idempotent settlement",
+        "unknown retained"
+      ],
+      "qualification_ids": [
+        "Q11",
+        "Q12"
+      ],
+      "initial_status": "TODO"
+    },
+    {
+      "id": "K014",
+      "title": "Scheduler, leases, fencing",
+      "depends_on": [
+        "K012",
+        "K013"
+      ],
+      "owner": "kernel",
+      "target_paths": [
+        "src/konductor/kernel/scheduler.py",
+        "src/konductor/ports/scheduler.py",
+        "tests/integration/"
+      ],
+      "read_docs": [
+        "05_STOCKAGE_TRANSACTIONS.md",
+        "06_ALGORITHMES.md"
+      ],
+      "deliverables": [
+        "T2 claim, renew, expire, fair local queue"
+      ],
+      "acceptance": [
+        "stale fence rejects commit",
+        "lease restart",
+        "no duplicate claims",
+        "deadline"
+      ],
+      "qualification_ids": [
+        "Q10",
+        "Q11",
+        "Q12",
+        "Q30"
+      ],
+      "initial_status": "TODO"
+    },
+    {
+      "id": "K015",
+      "title": "Node execution et pending writes",
+      "depends_on": [
+        "K014",
+        "K011"
+      ],
+      "owner": "kernel",
+      "target_paths": [
+        "src/konductor/workflow/node_executor.py",
+        "src/konductor/kernel/commit.py",
+        "tests/integration/"
+      ],
+      "read_docs": [
+        "06_ALGORITHMES.md",
+        "04_ABI_ET_CONTRATS.md"
+      ],
+      "deliverables": [
+        "T3 pending, T4 fan-in and reducer commit, deterministic fake node"
+      ],
+      "acceptance": [
+        "output invalid refuses",
+        "pending not truth",
+        "commit once",
+        "first simple run works"
+      ],
+      "qualification_ids": [
+        "Q01",
+        "Q02",
+        "Q04",
+        "Q05",
+        "Q25"
+      ],
+      "initial_status": "TODO"
+    },
+    {
+      "id": "K016",
+      "title": "Interruptions et reprise ciblée",
+      "depends_on": [
+        "K015"
+      ],
+      "owner": "kernel",
+      "target_paths": [
+        "src/konductor/kernel/interrupts.py",
+        "src/konductor/kernel/recovery.py",
+        "tests/integration/"
+      ],
+      "read_docs": [
+        "06_ALGORITHMES.md",
+        "../architecture/03_RUNTIME_DURABLE.md"
+      ],
+      "deliverables": [
+        "T5 interruptions/expiry/resume, checkpoint hydrate"
+      ],
+      "acceptance": [
+        "resume exact interrupt once",
+        "invalid response/expired denied",
+        "pending recovered"
+      ],
+      "qualification_ids": [
+        "Q05",
+        "Q12",
+        "Q13"
+      ],
+      "initial_status": "TODO"
+    },
+    {
+      "id": "K017",
+      "title": "Replay historique sans effet",
+      "depends_on": [
+        "K015",
+        "K016"
+      ],
+      "owner": "kernel",
+      "target_paths": [
+        "src/konductor/kernel/replay.py",
+        "tests/faults/test_replay.py"
+      ],
+      "read_docs": [
+        "06_ALGORITHMES.md",
+        "../architecture/03_RUNTIME_DURABLE.md"
+      ],
+      "deliverables": [
+        "replay recorded only, hash checks, missing versions refuse"
+      ],
+      "acceptance": [
+        "real calls zero",
+        "source unchanged",
+        "hash match",
+        "REPLAY_UNAVAILABLE if missing"
+      ],
+      "qualification_ids": [
+        "Q06",
+        "Q23"
+      ],
+      "initial_status": "TODO"
+    },
+    {
+      "id": "K018",
+      "title": "Fork et nouvelle exécution",
+      "depends_on": [
+        "K017"
+      ],
+      "owner": "kernel",
+      "target_paths": [
+        "src/konductor/kernel/fork.py",
+        "tests/integration/"
+      ],
+      "read_docs": [
+        "06_ALGORITHMES.md",
+        "../architecture/03_RUNTIME_DURABLE.md"
+      ],
+      "deliverables": [
+        "new lineage, simulation default, live admission distinct"
+      ],
+      "acceptance": [
+        "parent unchanged",
+        "separate budget",
+        "no inherited approvals",
+        "simulation no effects"
+      ],
+      "qualification_ids": [
+        "Q07"
+      ],
+      "initial_status": "TODO"
+    },
+    {
+      "id": "K019",
+      "title": "Annulation et retry borné",
+      "depends_on": [
+        "K014",
+        "K016"
+      ],
+      "owner": "kernel",
+      "target_paths": [
+        "src/konductor/kernel/cancellation.py",
+        "src/konductor/kernel/recovery.py",
+        "tests/faults/"
+      ],
+      "read_docs": [
+        "06_ALGORITHMES.md",
+        "../architecture/03_RUNTIME_DURABLE.md"
+      ],
+      "deliverables": [
+        "generation fence, cancellation/expiry, retry backoff with fake clock"
+      ],
+      "acceptance": [
+        "stale commit rejected",
+        "late status trace",
+        "no infinite retry"
+      ],
+      "qualification_ids": [
+        "Q10",
+        "Q12",
+        "Q19"
+      ],
+      "initial_status": "TODO"
+    },
+    {
+      "id": "K020",
+      "title": "Projection Matrix et outbox",
+      "depends_on": [
+        "K015"
+      ],
+      "owner": "memory/ops",
+      "target_paths": [
+        "src/konductor/memory/projection.py",
+        "src/konductor/adapters/ops/relay.py",
+        "tests/faults/"
+      ],
+      "read_docs": [
+        "05_STOCKAGE_TRANSACTIONS.md",
+        "../architecture/10_EXPLOITATION.md"
+      ],
+      "deliverables": [
+        "outbox same tx, relay dedup, projection watermark"
+      ],
+      "acceptance": [
+        "relay publish lost ack safe",
+        "projection stale nonauthoritative",
+        "rebuild from journal"
+      ],
+      "qualification_ids": [
+        "Q09",
+        "Q25"
+      ],
+      "initial_status": "TODO"
+    },
+    {
+      "id": "K021",
+      "title": "Tool registry et médiation",
+      "depends_on": [
+        "K004",
+        "K009",
+        "K015"
+      ],
+      "owner": "hands",
+      "target_paths": [
+        "src/konductor/hands/registry.py",
+        "src/konductor/hands/mediation.py",
+        "src/konductor/ports/tools.py",
+        "tests/security/"
+      ],
+      "read_docs": [
+        "04_ABI_ET_CONTRATS.md",
+        "../architecture/05_SECURITE_ET_ECOSYSTEME.md"
+      ],
+      "deliverables": [
+        "ToolSpec pinned, typed args/results, context injection and scoped risk"
+      ],
+      "acceptance": [
+        "unknown/version mismatch deny",
+        "reserved fields denied",
+        "injection no power"
+      ],
+      "qualification_ids": [
+        "Q15",
+        "Q22",
+        "Q33"
+      ],
+      "initial_status": "TODO"
+    },
+    {
+      "id": "K022",
+      "title": "Approval et autorité fraîche",
+      "depends_on": [
+        "K016",
+        "K021"
+      ],
+      "owner": "hands",
+      "target_paths": [
+        "src/konductor/hands/approval_gate.py",
+        "src/konductor/adapters/fake/policy.py",
+        "tests/security/"
+      ],
+      "read_docs": [
+        "06_ALGORITHMES.md",
+        "../architecture/05_SECURITE_ET_ECOSYSTEME.md"
+      ],
+      "deliverables": [
+        "approval exact digest and expiry/consume, policy freshness, fail closed"
+      ],
+      "acceptance": [
+        "changed target/args wrong digest denied",
+        "self-approval rule",
+        "policy down denies"
+      ],
+      "qualification_ids": [
+        "Q13",
+        "Q14",
+        "Q31"
+      ],
+      "initial_status": "TODO"
+    },
+    {
+      "id": "K023",
+      "title": "Effect ledger et dispatch durable",
+      "depends_on": [
+        "K021",
+        "K022",
+        "K019"
+      ],
+      "owner": "hands",
+      "target_paths": [
+        "src/konductor/hands/ledger.py",
+        "src/konductor/hands/dispatcher.py",
+        "src/konductor/adapters/fake/tools.py",
+        "tests/faults/"
+      ],
+      "read_docs": [
+        "05_STOCKAGE_TRANSACTIONS.md",
+        "06_ALGORITHMES.md"
+      ],
+      "deliverables": [
+        "T7 intent, T8 dispatch claim, T9 receipt, fake persistent counter"
+      ],
+      "acceptance": [
+        "intent durable before call",
+        "key stable",
+        "after-call timeout unknown",
+        "no duplicate",
+        "late receipt tracked"
+      ],
+      "qualification_ids": [
+        "Q08",
+        "Q14",
+        "Q19"
+      ],
+      "initial_status": "TODO"
+    },
+    {
+      "id": "K024",
+      "title": "Réconciliation et compensation",
+      "depends_on": [
+        "K023",
+        "K017"
+      ],
+      "owner": "hands",
+      "target_paths": [
+        "src/konductor/hands/reconciliation.py",
+        "tests/faults/"
+      ],
+      "read_docs": [
+        "06_ALGORITHMES.md",
+        "../architecture/03_RUNTIME_DURABLE.md"
+      ],
+      "deliverables": [
+        "UNKNOWN query and proof-based resolution, compensation via new operation"
+      ],
+      "acceptance": [
+        "zero blind retry",
+        "confirmed receipt no repeated call",
+        "compensate new gate",
+        "terminal unaffected"
+      ],
+      "qualification_ids": [
+        "Q08",
+        "Q19",
+        "Q40"
+      ],
+      "initial_status": "TODO"
+    },
+    {
+      "id": "K025",
+      "title": "Artefacts et preuves",
+      "depends_on": [
+        "K008",
+        "K009"
+      ],
+      "owner": "memory",
+      "target_paths": [
+        "src/konductor/memory/artifacts.py",
+        "src/konductor/memory/evidence.py",
+        "src/konductor/adapters/blobs/local.py",
+        "tests/integration/"
+      ],
+      "read_docs": [
+        "07_AGENTIVITE_IMPLEMENTATION.md",
+        "../architecture/09_DONNEES_ET_MODELES.md"
+      ],
+      "deliverables": [
+        "immutable blobs/version metadata, lifecycle, scoped evidence resolver"
+      ],
+      "acceptance": [
+        "tamper denied",
+        "locked old content unchanged",
+        "other tenant concealed",
+        "no publication on approve"
+      ],
+      "qualification_ids": [
+        "Q16",
+        "Q17"
+      ],
+      "initial_status": "TODO"
+    },
+    {
+      "id": "K026",
+      "title": "Gateway modèles et faux provider",
+      "depends_on": [
+        "K013",
+        "K021",
+        "K025"
+      ],
+      "owner": "agent",
+      "target_paths": [
+        "src/konductor/agent/gateway.py",
+        "src/konductor/adapters/fake/provider.py",
+        "tests/unit/"
+      ],
+      "read_docs": [
+        "07_AGENTIVITE_IMPLEMENTATION.md",
+        "../architecture/04_AGENTIVITE_ET_QUALITE.md"
+      ],
+      "deliverables": [
+        "model profile registry, bounded call/usage and fallback filters"
+      ],
+      "acceptance": [
+        "fallback prohibited on egress",
+        "unknown usage honest",
+        "provider not called in replay"
+      ],
+      "qualification_ids": [
+        "Q12",
+        "Q24",
+        "Q38"
+      ],
+      "initial_status": "TODO"
+    },
+    {
+      "id": "K027",
+      "title": "ContextPack builder et provenance",
+      "depends_on": [
+        "K025",
+        "K026"
+      ],
+      "owner": "agent",
+      "target_paths": [
+        "src/konductor/agent/contexts.py",
+        "tests/security/"
+      ],
+      "read_docs": [
+        "07_AGENTIVITE_IMPLEMENTATION.md",
+        "../architecture/09_DONNEES_ET_MODELES.md"
+      ],
+      "deliverables": [
+        "minimal context source refs/digests ACL before retrieval & export, budget"
+      ],
+      "acceptance": [
+        "cross tenant denied",
+        "pack evidence",
+        "untrusted docs no permission",
+        "locale independent"
+      ],
+      "qualification_ids": [
+        "Q15",
+        "Q16",
+        "Q21",
+        "Q24"
+      ],
+      "initial_status": "TODO"
+    },
+    {
+      "id": "K028",
+      "title": "Agent registry et propositions typées",
+      "depends_on": [
+        "K026",
+        "K027",
+        "K010"
+      ],
+      "owner": "agent",
+      "target_paths": [
+        "src/konductor/agent/registry.py",
+        "src/konductor/agent/orchestration.py",
+        "tests/unit/"
+      ],
+      "read_docs": [
+        "04_ABI_ET_CONTRATS.md",
+        "07_AGENTIVITE_IMPLEMENTATION.md"
+      ],
+      "deliverables": [
+        "AgentSpec, discriminated AgentProposal, bounded loop"
+      ],
+      "acceptance": [
+        "invalid proposal type rejects",
+        "role not auth",
+        "version pin"
+      ],
+      "qualification_ids": [
+        "Q02",
+        "Q15",
+        "Q23"
+      ],
+      "initial_status": "TODO"
+    },
+    {
+      "id": "K029",
+      "title": "Routage adaptatif D0–D3",
+      "depends_on": [
+        "K028",
+        "K012",
+        "K015"
+      ],
+      "owner": "workflow",
+      "target_paths": [
+        "src/konductor/workflow/router.py",
+        "src/konductor/workflow/patterns.py",
+        "tests/unit/"
+      ],
+      "read_docs": [
+        "07_AGENTIVITE_IMPLEMENTATION.md",
+        "../architecture/04_AGENTIVITE_ET_QUALITE.md"
+      ],
+      "deliverables": [
+        "eligible rule first, semantic route proposal, bounded fallback, mode reasons"
+      ],
+      "acceptance": [
+        "D0 no model",
+        "invalid route blocked",
+        "max stops",
+        "comparison corpus"
+      ],
+      "qualification_ids": [
+        "Q02",
+        "Q12",
+        "Q38"
+      ],
+      "initial_status": "TODO"
+    },
+    {
+      "id": "K030",
+      "title": "Plans dynamiques et D4 handoffs",
+      "depends_on": [
+        "K029",
+        "K013"
+      ],
+      "owner": "workflow",
+      "target_paths": [
+        "src/konductor/kernel/planner.py",
+        "src/konductor/workflow/handoff.py",
+        "tests/integration/"
+      ],
+      "read_docs": [
+        "07_AGENTIVITE_IMPLEMENTATION.md",
+        "../architecture/08_WORKFLOWS_ET_EXTENSION.md"
+      ],
+      "deliverables": [
+        "plan deltas, sub-run budgets, fanout barriers, typed handoff"
+      ],
+      "acceptance": [
+        "no cycles",
+        "scope nonexpanding",
+        "completed immutable",
+        "all_required fanin"
+      ],
+      "qualification_ids": [
+        "Q04",
+        "Q11",
+        "Q15"
+      ],
+      "initial_status": "TODO"
+    },
+    {
+      "id": "K031",
+      "title": "Évaluateurs et critères durs",
+      "depends_on": [
+        "K025",
+        "K028"
+      ],
+      "owner": "agent",
+      "target_paths": [
+        "src/konductor/agent/evaluation.py",
+        "src/konductor/ports/evaluator.py",
+        "tests/unit/"
+      ],
+      "read_docs": [
+        "07_AGENTIVITE_IMPLEMENTATION.md",
+        "../architecture/06_CONTRATS_ET_QUALIFICATION.md"
+      ],
+      "deliverables": [
+        "AcceptanceSpec, deterministic checks, Verdict with evidence"
+      ],
+      "acceptance": [
+        "critic cannot suppress hard fail",
+        "missing evidence => no accept"
+      ],
+      "qualification_ids": [
+        "Q18",
+        "Q25",
+        "Q38"
+      ],
+      "initial_status": "TODO"
+    },
+    {
+      "id": "K032",
+      "title": "Réparation et finalisation",
+      "depends_on": [
+        "K031",
+        "K029",
+        "K030",
+        "K024"
+      ],
+      "owner": "workflow",
+      "target_paths": [
+        "src/konductor/agent/repair.py",
+        "src/konductor/workflow/finalizer.py",
+        "tests/integration/"
+      ],
+      "read_docs": [
+        "06_ALGORITHMES.md",
+        "07_AGENTIVITE_IMPLEMENTATION.md"
+      ],
+      "deliverables": [
+        "targeted repair, stagnation bound, final proof manifest"
+      ],
+      "acceptance": [
+        "bounded loops",
+        "partial explicit",
+        "all mandatory effects confirmed for success"
+      ],
+      "qualification_ids": [
+        "Q01",
+        "Q12",
+        "Q18",
+        "Q25"
+      ],
+      "initial_status": "TODO"
+    },
+    {
+      "id": "K033",
+      "title": "Mémoire candidate et retrieval",
+      "depends_on": [
+        "K025",
+        "K027",
+        "K031"
+      ],
+      "owner": "memory",
+      "target_paths": [
+        "src/konductor/memory/admission.py",
+        "src/konductor/memory/retrieval.py",
+        "tests/security/"
+      ],
+      "read_docs": [
+        "07_AGENTIVITE_IMPLEMENTATION.md",
+        "../architecture/09_DONNEES_ET_MODELES.md"
+      ],
+      "deliverables": [
+        "admit/verify/reject, scoped index, provenance and recipe versions"
+      ],
+      "acceptance": [
+        "no auto promotion",
+        "pre-search ACL",
+        "revoke results blocked"
+      ],
+      "qualification_ids": [
+        "Q15",
+        "Q16",
+        "Q34"
+      ],
+      "initial_status": "TODO"
+    },
+    {
+      "id": "K034",
+      "title": "Rétention, purge et redaction",
+      "depends_on": [
+        "K033",
+        "K020"
+      ],
+      "owner": "memory/ops",
+      "target_paths": [
+        "src/konductor/memory/retention.py",
+        "tests/security/"
+      ],
+      "read_docs": [
+        "05_STOCKAGE_TRANSACTIONS.md",
+        "../architecture/09_DONNEES_ET_MODELES.md"
+      ],
+      "deliverables": [
+        "purge authorized and derived cache/index, replay unavailable, redaction"
+      ],
+      "acceptance": [
+        "purgerevoke and tombstone",
+        "no secrets in events/logs/exports",
+        "missing replay explicit"
+      ],
+      "qualification_ids": [
+        "Q20",
+        "Q34",
+        "Q39"
+      ],
+      "initial_status": "TODO"
+    },
+    {
+      "id": "K035",
+      "title": "API HTTP et authentication local-sim",
+      "depends_on": [
+        "K009",
+        "K016",
+        "K018",
+        "K022",
+        "K024",
+        "K025",
+        "K032"
+      ],
+      "owner": "protocol",
+      "target_paths": [
+        "src/konductor/protocol/api.py",
+        "src/konductor/protocol/auth.py",
+        "src/konductor/protocol/serializers.py",
+        "tests/integration/"
+      ],
+      "read_docs": [
+        "08_INTERFACES_INTEGRATIONS.md",
+        "../architecture/07_PROTOCOL_ET_CONTRATS.md"
+      ],
+      "deliverables": [
+        "routes v2, strict public schema auth, scoped errors and stream cursor"
+      ],
+      "acceptance": [
+        "idempotence, expected seq, cursor recovery,current rights on duplicate",
+        "no cross tenant leak"
+      ],
+      "qualification_ids": [
+        "Q09",
+        "Q16",
+        "Q21",
+        "Q27"
+      ],
+      "initial_status": "TODO"
+    },
+    {
+      "id": "K036",
+      "title": "CLI et SDK client",
+      "depends_on": [
+        "K035"
+      ],
+      "owner": "protocol",
+      "target_paths": [
+        "src/konductor/protocol/cli.py",
+        "src/konductor/protocol/client.py",
+        "src/konductor/__main__.py",
+        "tests/integration/"
+      ],
+      "read_docs": [
+        "08_INTERFACES_INTEGRATIONS.md",
+        "../architecture/07_PROTOCOL_ET_CONTRATS.md"
+      ],
+      "deliverables": [
+        "typed command surfaces, CLI JSON & render, SDK safe retry"
+      ],
+      "acceptance": [
+        "CLI/API semantic parité",
+        "no false success on ack",
+        "version and error codes"
+      ],
+      "qualification_ids": [
+        "Q21",
+        "Q27"
+      ],
+      "initial_status": "TODO"
+    },
+    {
+      "id": "K037",
+      "title": "Console opérateur",
+      "depends_on": [
+        "K035",
+        "K020"
+      ],
+      "owner": "operator",
+      "target_paths": [
+        "frontend/",
+        "tests/qualification/test_q35_console.py"
+      ],
+      "read_docs": [
+        "08_INTERFACES_INTEGRATIONS.md",
+        "../architecture/11_CONSOLE_OPERATEUR.md"
+      ],
+      "deliverables": [
+        "run views, approval, effects, lineage, artifact, budget, status transient"
+      ],
+      "acceptance": [
+        "unknown/partial/lag honest",
+        "keyboard and locales",
+        "backend refusal no write"
+      ],
+      "qualification_ids": [
+        "Q27",
+        "Q35"
+      ],
+      "initial_status": "TODO"
+    },
+    {
+      "id": "K038",
+      "title": "Pilote vertical et benchmark local",
+      "depends_on": [
+        "K032",
+        "K034",
+        "K036",
+        "K037",
+        "K017",
+        "K018",
+        "K020"
+      ],
+      "owner": "qualification",
+      "target_paths": [
+        "workflows/audit-docs/",
+        "tests/qualification/",
+        "docs/evidence/"
+      ],
+      "read_docs": [
+        "11_PILOTE.md",
+        "09_TESTS_PREUVES.md"
+      ],
+      "deliverables": [
+        "workflow synthétique, crash/replay/fork/approval, baseline modes"
+      ],
+      "acceptance": [
+        "end-to-end fake counter=1",
+        "no network/source write",
+        "Q corpus evidence"
+      ],
+      "qualification_ids": [
+        "Q01",
+        "Q05",
+        "Q06",
+        "Q07",
+        "Q08",
+        "Q17",
+        "Q18",
+        "Q21",
+        "Q38"
+      ],
+      "initial_status": "TODO"
+    },
+    {
+      "id": "K039",
+      "title": "PostgreSQL et isolation TEAM",
+      "depends_on": [
+        "K038",
+        "K007",
+        "K013",
+        "K014"
+      ],
+      "owner": "adapters/store",
+      "target_paths": [
+        "src/konductor/adapters/store/postgres.py",
+        "migrations/",
+        "tests/integration/postgres/"
+      ],
+      "read_docs": [
+        "05_STOCKAGE_TRANSACTIONS.md",
+        "12_PRODUCTION.md"
+      ],
+      "deliverables": [
+        "true multi-worker transactions and auth scope, same port"
+      ],
+      "acceptance": [
+        "actual PG test concurrency/fence/budget/restore",
+        "no sqlite evidence substitute"
+      ],
+      "qualification_ids": [
+        "Q03",
+        "Q04",
+        "Q05",
+        "Q10",
+        "Q11",
+        "Q16",
+        "Q30"
+      ],
+      "initial_status": "TODO"
+    },
+    {
+      "id": "K040",
+      "title": "Isolation réelle Hands et credentials",
+      "depends_on": [
+        "K038",
+        "K024"
+      ],
+      "owner": "hands/ops",
+      "target_paths": [
+        "src/konductor/adapters/ops/sandbox.py",
+        "src/konductor/ports/sandbox.py",
+        "tests/security/"
+      ],
+      "read_docs": [
+        "../architecture/05_SECURITE_ET_ECOSYSTEME.md",
+        "12_PRODUCTION.md"
+      ],
+      "deliverables": [
+        "broker scopes TTL",
+        "OS/process sandbox, filesystem/network limits"
+      ],
+      "acceptance": [
+        "actual sandbox denial verified",
+        "secret never raw model",
+        "missing platform deny"
+      ],
+      "qualification_ids": [
+        "Q15",
+        "Q22",
+        "Q31",
+        "Q32",
+        "Q39"
+      ],
+      "initial_status": "TODO"
+    },
+    {
+      "id": "K041",
+      "title": "IK, Orgo et Konfid ports propriétaires",
+      "depends_on": [
+        "K039",
+        "K022",
+        "K035"
+      ],
+      "owner": "adapters/integrations",
+      "target_paths": [
+        "src/konductor/adapters/integrations/ik.py",
+        "src/konductor/adapters/integrations/orgo.py",
+        "src/konductor/adapters/integrations/konfid.py",
+        "tests/contracts/"
+      ],
+      "read_docs": [
+        "08_INTERFACES_INTEGRATIONS.md",
+        "../architecture/05_SECURITE_ET_ECOSYSTEME.md"
+      ],
+      "deliverables": [
+        "disabled adapters",
+        "actual pinned profiles only if provided",
+        "TCK fixtures"
+      ],
+      "acceptance": [
+        "contracts owner/pins proven before enable",
+        "fake test not live proof",
+        "deny authority missing"
+      ],
+      "qualification_ids": [
+        "Q26",
+        "Q31"
+      ],
+      "initial_status": "TODO"
+    },
+    {
+      "id": "K042",
+      "title": "diK et Spek ports propriétaires",
+      "depends_on": [
+        "K041",
+        "K027",
+        "K025"
+      ],
+      "owner": "adapters/integrations",
+      "target_paths": [
+        "src/konductor/adapters/integrations/dik.py",
+        "src/konductor/adapters/integrations/spek.py",
+        "tests/contracts/"
+      ],
+      "read_docs": [
+        "08_INTERFACES_INTEGRATIONS.md",
+        "../architecture/12_INTEROPERABILITE_ET_CAS.md"
+      ],
+      "deliverables": [
+        "lexical identity/ref/locale and editorial result mappings"
+      ],
+      "acceptance": [
+        "no identity change by locale",
+        "absence/denial separate",
+        "publication not implicit"
+      ],
+      "qualification_ids": [
+        "Q21",
+        "Q26"
+      ],
+      "initial_status": "TODO"
+    },
+    {
+      "id": "K043",
+      "title": "MCP et A2A adaptateurs facultatifs",
+      "depends_on": [
+        "K040",
+        "K021",
+        "K024"
+      ],
+      "owner": "adapters/integrations",
+      "target_paths": [
+        "src/konductor/adapters/integrations/mcp.py",
+        "src/konductor/adapters/integrations/a2a.py",
+        "tests/security/"
+      ],
+      "read_docs": [
+        "08_INTERFACES_INTEGRATIONS.md",
+        "../architecture/12_INTEROPERABILITE_ET_CAS.md"
+      ],
+      "deliverables": [
+        "pinned registry, bounded remote capability/sub-mandate, reconcile"
+      ],
+      "acceptance": [
+        "no token passthrough/discovery auto-enable",
+        "no scope expansion",
+        "uncertain remote status"
+      ],
+      "qualification_ids": [
+        "Q15",
+        "Q26",
+        "Q33"
+      ],
+      "initial_status": "TODO"
+    },
+    {
+      "id": "K044",
+      "title": "Exploitation : auth, télémétrie et health",
+      "depends_on": [
+        "K039",
+        "K040",
+        "K020",
+        "K035"
+      ],
+      "owner": "ops",
+      "target_paths": [
+        "src/konductor/adapters/auth/oidc.py",
+        "src/konductor/adapters/ops/telemetry.py",
+        "src/konductor/ops/health.py",
+        "configs/"
+      ],
+      "read_docs": [
+        "12_PRODUCTION.md",
+        "../architecture/10_EXPLOITATION.md"
+      ],
+      "deliverables": [
+        "auth verified, scoped logs, readiness/liveness, breaker, dashboards"
+      ],
+      "acceptance": [
+        "fail-closed authority",
+        "redaction",
+        "provider overload backpressure",
+        "no public dev auth"
+      ],
+      "qualification_ids": [
+        "Q30",
+        "Q31",
+        "Q37",
+        "Q39"
+      ],
+      "initial_status": "TODO"
+    },
+    {
+      "id": "K045",
+      "title": "Backups, DR et version migration",
+      "depends_on": [
+        "K039",
+        "K034",
+        "K044"
+      ],
+      "owner": "ops",
+      "target_paths": [
+        "src/konductor/ops/backup.py",
+        "src/konductor/ops/maintenance.py",
+        "migrations/",
+        "tests/faults/"
+      ],
+      "read_docs": [
+        "05_STOCKAGE_TRANSACTIONS.md",
+        "12_PRODUCTION.md"
+      ],
+      "deliverables": [
+        "coherent backup/restore, migrate pinned versions, reconcile before dispatch"
+      ],
+      "acceptance": [
+        "measure RPO/RTO",
+        "restore no effects",
+        "stale version fence",
+        "bounded rollbacks"
+      ],
+      "qualification_ids": [
+        "Q29",
+        "Q36",
+        "Q40"
+      ],
+      "initial_status": "TODO"
+    },
+    {
+      "id": "K046",
+      "title": "Enterprise/cell et performance",
+      "depends_on": [
+        "K044",
+        "K045"
+      ],
+      "owner": "ops",
+      "target_paths": [
+        "configs/",
+        "src/konductor/ops/",
+        "tests/load/"
+      ],
+      "read_docs": [
+        "12_PRODUCTION.md",
+        "../architecture/10_EXPLOITATION.md"
+      ],
+      "deliverables": [
+        "cell/pool profiles, fair queue and quotas, load/chaos"
+      ],
+      "acceptance": [
+        "measure SLO by profile",
+        "isolated tenants",
+        "overload bounded, no false claims"
+      ],
+      "qualification_ids": [
+        "Q30",
+        "Q37",
+        "Q38"
+      ],
+      "initial_status": "TODO"
+    },
+    {
+      "id": "K047",
+      "title": "Registry promotion et CI/release",
+      "depends_on": [
+        "K038",
+        "K044"
+      ],
+      "owner": "ops",
+      "target_paths": [
+        "src/konductor/workflow/registry.py",
+        ".github/workflows/",
+        "docs/evidence/"
+      ],
+      "read_docs": [
+        "09_TESTS_PREUVES.md",
+        "12_PRODUCTION.md"
+      ],
+      "deliverables": [
+        "CI gates, SBOM, locks, plugin/prompt versioning, promotion and rollback"
+      ],
+      "acceptance": [
+        "pins, ABI compatibility, Q logs, disable unqualified plugin and no implicit publish"
+      ],
+      "qualification_ids": [
+        "Q28",
+        "Q33",
+        "Q36",
+        "Q38"
+      ],
+      "initial_status": "TODO"
+    },
+    {
+      "id": "K048",
+      "title": "Qualification finale par profil et documentation d'utilisation",
+      "depends_on": [
+        "K038",
+        "K039",
+        "K040",
+        "K044",
+        "K045",
+        "K046",
+        "K047"
+      ],
+      "owner": "qualification",
+      "target_paths": [
+        "tests/qualification/",
+        "docs/statut/ETAT_REALISATION.md",
+        "docs/evidence/",
+        "README.md"
+      ],
+      "read_docs": [
+        "09_TESTS_PREUVES.md",
+        "12_PRODUCTION.md"
+      ],
+      "deliverables": [
+        "Q01–Q40 matrix by profile, actual install/run verification, known limits, independent review"
+      ],
+      "acceptance": [
+        "all required gates evidence, optional adapter excluded until its Q26 proven, no certification beyond scope"
+      ],
+      "qualification_ids": [
+        "Q01",
+        "Q02",
+        "Q03",
+        "Q04",
+        "Q05",
+        "Q06",
+        "Q07",
+        "Q08",
+        "Q09",
+        "Q10",
+        "Q11",
+        "Q12",
+        "Q13",
+        "Q14",
+        "Q15",
+        "Q16",
+        "Q17",
+        "Q18",
+        "Q19",
+        "Q20",
+        "Q21",
+        "Q22",
+        "Q23",
+        "Q24",
+        "Q25",
+        "Q26",
+        "Q27",
+        "Q28",
+        "Q29",
+        "Q30",
+        "Q31",
+        "Q32",
+        "Q33",
+        "Q34",
+        "Q35",
+        "Q36",
+        "Q37",
+        "Q38",
+        "Q39",
+        "Q40"
+      ],
+      "initial_status": "TODO"
+    }
+  ]
+}

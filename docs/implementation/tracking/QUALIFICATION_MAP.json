@@ -1,0 +1,506 @@
+{
+  "schema_version": "2.0",
+  "scenarios": [
+    {
+      "id": "Q01",
+      "supporting_tasks": [
+        "K015",
+        "K032",
+        "K038"
+      ],
+      "final_gate": "K048",
+      "test_target": "tests/qualification/test_q01_*.py",
+      "spec_ref": "../../architecture/06_CONTRATS_ET_QUALIFICATION.md",
+      "initial_evidence_status": "NOT_RUN"
+    },
+    {
+      "id": "Q02",
+      "supporting_tasks": [
+        "K004",
+        "K005",
+        "K010",
+        "K012",
+        "K015",
+        "K028",
+        "K029"
+      ],
+      "final_gate": "K048",
+      "test_target": "tests/qualification/test_q02_*.py",
+      "spec_ref": "../../architecture/06_CONTRATS_ET_QUALIFICATION.md",
+      "initial_evidence_status": "NOT_RUN"
+    },
+    {
+      "id": "Q03",
+      "supporting_tasks": [
+        "K007",
+        "K011",
+        "K039"
+      ],
+      "final_gate": "K048",
+      "test_target": "tests/qualification/test_q03_*.py",
+      "spec_ref": "../../architecture/06_CONTRATS_ET_QUALIFICATION.md",
+      "initial_evidence_status": "NOT_RUN"
+    },
+    {
+      "id": "Q04",
+      "supporting_tasks": [
+        "K011",
+        "K015",
+        "K030",
+        "K039"
+      ],
+      "final_gate": "K048",
+      "test_target": "tests/qualification/test_q04_*.py",
+      "spec_ref": "../../architecture/06_CONTRATS_ET_QUALIFICATION.md",
+      "initial_evidence_status": "NOT_RUN"
+    },
+    {
+      "id": "Q05",
+      "supporting_tasks": [
+        "K007",
+        "K008",
+        "K015",
+        "K016",
+        "K038",
+        "K039"
+      ],
+      "final_gate": "K048",
+      "test_target": "tests/qualification/test_q05_*.py",
+      "spec_ref": "../../architecture/06_CONTRATS_ET_QUALIFICATION.md",
+      "initial_evidence_status": "NOT_RUN"
+    },
+    {
+      "id": "Q06",
+      "supporting_tasks": [
+        "K008",
+        "K017",
+        "K038"
+      ],
+      "final_gate": "K048",
+      "test_target": "tests/qualification/test_q06_*.py",
+      "spec_ref": "../../architecture/06_CONTRATS_ET_QUALIFICATION.md",
+      "initial_evidence_status": "NOT_RUN"
+    },
+    {
+      "id": "Q07",
+      "supporting_tasks": [
+        "K018",
+        "K038"
+      ],
+      "final_gate": "K048",
+      "test_target": "tests/qualification/test_q07_*.py",
+      "spec_ref": "../../architecture/06_CONTRATS_ET_QUALIFICATION.md",
+      "initial_evidence_status": "NOT_RUN"
+    },
+    {
+      "id": "Q08",
+      "supporting_tasks": [
+        "K023",
+        "K024",
+        "K038"
+      ],
+      "final_gate": "K048",
+      "test_target": "tests/qualification/test_q08_*.py",
+      "spec_ref": "../../architecture/06_CONTRATS_ET_QUALIFICATION.md",
+      "initial_evidence_status": "NOT_RUN"
+    },
+    {
+      "id": "Q09",
+      "supporting_tasks": [
+        "K009",
+        "K020",
+        "K035"
+      ],
+      "final_gate": "K048",
+      "test_target": "tests/qualification/test_q09_*.py",
+      "spec_ref": "../../architecture/06_CONTRATS_ET_QUALIFICATION.md",
+      "initial_evidence_status": "NOT_RUN"
+    },
+    {
+      "id": "Q10",
+      "supporting_tasks": [
+        "K014",
+        "K019",
+        "K039"
+      ],
+      "final_gate": "K048",
+      "test_target": "tests/qualification/test_q10_*.py",
+      "spec_ref": "../../architecture/06_CONTRATS_ET_QUALIFICATION.md",
+      "initial_evidence_status": "NOT_RUN"
+    },
+    {
+      "id": "Q11",
+      "supporting_tasks": [
+        "K012",
+        "K013",
+        "K014",
+        "K030",
+        "K039"
+      ],
+      "final_gate": "K048",
+      "test_target": "tests/qualification/test_q11_*.py",
+      "spec_ref": "../../architecture/06_CONTRATS_ET_QUALIFICATION.md",
+      "initial_evidence_status": "NOT_RUN"
+    },
+    {
+      "id": "Q12",
+      "supporting_tasks": [
+        "K013",
+        "K014",
+        "K016",
+        "K019",
+        "K026",
+        "K029",
+        "K032"
+      ],
+      "final_gate": "K048",
+      "test_target": "tests/qualification/test_q12_*.py",
+      "spec_ref": "../../architecture/06_CONTRATS_ET_QUALIFICATION.md",
+      "initial_evidence_status": "NOT_RUN"
+    },
+    {
+      "id": "Q13",
+      "supporting_tasks": [
+        "K016",
+        "K022"
+      ],
+      "final_gate": "K048",
+      "test_target": "tests/qualification/test_q13_*.py",
+      "spec_ref": "../../architecture/06_CONTRATS_ET_QUALIFICATION.md",
+      "initial_evidence_status": "NOT_RUN"
+    },
+    {
+      "id": "Q14",
+      "supporting_tasks": [
+        "K022",
+        "K023"
+      ],
+      "final_gate": "K048",
+      "test_target": "tests/qualification/test_q14_*.py",
+      "spec_ref": "../../architecture/06_CONTRATS_ET_QUALIFICATION.md",
+      "initial_evidence_status": "NOT_RUN"
+    },
+    {
+      "id": "Q15",
+      "supporting_tasks": [
+        "K021",
+        "K027",
+        "K028",
+        "K030",
+        "K033",
+        "K040",
+        "K043"
+      ],
+      "final_gate": "K048",
+      "test_target": "tests/qualification/test_q15_*.py",
+      "spec_ref": "../../architecture/06_CONTRATS_ET_QUALIFICATION.md",
+      "initial_evidence_status": "NOT_RUN"
+    },
+    {
+      "id": "Q16",
+      "supporting_tasks": [
+        "K007",
+        "K009",
+        "K025",
+        "K027",
+        "K033",
+        "K035",
+        "K039"
+      ],
+      "final_gate": "K048",
+      "test_target": "tests/qualification/test_q16_*.py",
+      "spec_ref": "../../architecture/06_CONTRATS_ET_QUALIFICATION.md",
+      "initial_evidence_status": "NOT_RUN"
+    },
+    {
+      "id": "Q17",
+      "supporting_tasks": [
+        "K025",
+        "K038"
+      ],
+      "final_gate": "K048",
+      "test_target": "tests/qualification/test_q17_*.py",
+      "spec_ref": "../../architecture/06_CONTRATS_ET_QUALIFICATION.md",
+      "initial_evidence_status": "NOT_RUN"
+    },
+    {
+      "id": "Q18",
+      "supporting_tasks": [
+        "K005",
+        "K031",
+        "K032",
+        "K038"
+      ],
+      "final_gate": "K048",
+      "test_target": "tests/qualification/test_q18_*.py",
+      "spec_ref": "../../architecture/06_CONTRATS_ET_QUALIFICATION.md",
+      "initial_evidence_status": "NOT_RUN"
+    },
+    {
+      "id": "Q19",
+      "supporting_tasks": [
+        "K005",
+        "K019",
+        "K023",
+        "K024"
+      ],
+      "final_gate": "K048",
+      "test_target": "tests/qualification/test_q19_*.py",
+      "spec_ref": "../../architecture/06_CONTRATS_ET_QUALIFICATION.md",
+      "initial_evidence_status": "NOT_RUN"
+    },
+    {
+      "id": "Q20",
+      "supporting_tasks": [
+        "K034"
+      ],
+      "final_gate": "K048",
+      "test_target": "tests/qualification/test_q20_*.py",
+      "spec_ref": "../../architecture/06_CONTRATS_ET_QUALIFICATION.md",
+      "initial_evidence_status": "NOT_RUN"
+    },
+    {
+      "id": "Q21",
+      "supporting_tasks": [
+        "K003",
+        "K027",
+        "K035",
+        "K036",
+        "K038",
+        "K042"
+      ],
+      "final_gate": "K048",
+      "test_target": "tests/qualification/test_q21_*.py",
+      "spec_ref": "../../architecture/06_CONTRATS_ET_QUALIFICATION.md",
+      "initial_evidence_status": "NOT_RUN"
+    },
+    {
+      "id": "Q22",
+      "supporting_tasks": [
+        "K004",
+        "K009",
+        "K021",
+        "K040"
+      ],
+      "final_gate": "K048",
+      "test_target": "tests/qualification/test_q22_*.py",
+      "spec_ref": "../../architecture/06_CONTRATS_ET_QUALIFICATION.md",
+      "initial_evidence_status": "NOT_RUN"
+    },
+    {
+      "id": "Q23",
+      "supporting_tasks": [
+        "K009",
+        "K010",
+        "K012",
+        "K017",
+        "K028"
+      ],
+      "final_gate": "K048",
+      "test_target": "tests/qualification/test_q23_*.py",
+      "spec_ref": "../../architecture/06_CONTRATS_ET_QUALIFICATION.md",
+      "initial_evidence_status": "NOT_RUN"
+    },
+    {
+      "id": "Q24",
+      "supporting_tasks": [
+        "K026",
+        "K027"
+      ],
+      "final_gate": "K048",
+      "test_target": "tests/qualification/test_q24_*.py",
+      "spec_ref": "../../architecture/06_CONTRATS_ET_QUALIFICATION.md",
+      "initial_evidence_status": "NOT_RUN"
+    },
+    {
+      "id": "Q25",
+      "supporting_tasks": [
+        "K015",
+        "K020",
+        "K031",
+        "K032"
+      ],
+      "final_gate": "K048",
+      "test_target": "tests/qualification/test_q25_*.py",
+      "spec_ref": "../../architecture/06_CONTRATS_ET_QUALIFICATION.md",
+      "initial_evidence_status": "NOT_RUN"
+    },
+    {
+      "id": "Q26",
+      "supporting_tasks": [
+        "K041",
+        "K042",
+        "K043"
+      ],
+      "final_gate": "K048",
+      "test_target": "tests/qualification/test_q26_*.py",
+      "spec_ref": "../../architecture/06_CONTRATS_ET_QUALIFICATION.md",
+      "initial_evidence_status": "NOT_RUN"
+    },
+    {
+      "id": "Q27",
+      "supporting_tasks": [
+        "K035",
+        "K036",
+        "K037"
+      ],
+      "final_gate": "K048",
+      "test_target": "tests/qualification/test_q27_*.py",
+      "spec_ref": "../../architecture/06_CONTRATS_ET_QUALIFICATION.md",
+      "initial_evidence_status": "NOT_RUN"
+    },
+    {
+      "id": "Q28",
+      "supporting_tasks": [
+        "K003",
+        "K004",
+        "K047"
+      ],
+      "final_gate": "K048",
+      "test_target": "tests/qualification/test_q28_*.py",
+      "spec_ref": "../../architecture/06_CONTRATS_ET_QUALIFICATION.md",
+      "initial_evidence_status": "NOT_RUN"
+    },
+    {
+      "id": "Q29",
+      "supporting_tasks": [
+        "K045"
+      ],
+      "final_gate": "K048",
+      "test_target": "tests/qualification/test_q29_*.py",
+      "spec_ref": "../../architecture/06_CONTRATS_ET_QUALIFICATION.md",
+      "initial_evidence_status": "NOT_RUN"
+    },
+    {
+      "id": "Q30",
+      "supporting_tasks": [
+        "K014",
+        "K039",
+        "K044",
+        "K046"
+      ],
+      "final_gate": "K048",
+      "test_target": "tests/qualification/test_q30_*.py",
+      "spec_ref": "../../architecture/06_CONTRATS_ET_QUALIFICATION.md",
+      "initial_evidence_status": "NOT_RUN"
+    },
+    {
+      "id": "Q31",
+      "supporting_tasks": [
+        "K022",
+        "K040",
+        "K041",
+        "K044"
+      ],
+      "final_gate": "K048",
+      "test_target": "tests/qualification/test_q31_*.py",
+      "spec_ref": "../../architecture/06_CONTRATS_ET_QUALIFICATION.md",
+      "initial_evidence_status": "NOT_RUN"
+    },
+    {
+      "id": "Q32",
+      "supporting_tasks": [
+        "K040"
+      ],
+      "final_gate": "K048",
+      "test_target": "tests/qualification/test_q32_*.py",
+      "spec_ref": "../../architecture/06_CONTRATS_ET_QUALIFICATION.md",
+      "initial_evidence_status": "NOT_RUN"
+    },
+    {
+      "id": "Q33",
+      "supporting_tasks": [
+        "K010",
+        "K021",
+        "K043",
+        "K047"
+      ],
+      "final_gate": "K048",
+      "test_target": "tests/qualification/test_q33_*.py",
+      "spec_ref": "../../architecture/06_CONTRATS_ET_QUALIFICATION.md",
+      "initial_evidence_status": "NOT_RUN"
+    },
+    {
+      "id": "Q34",
+      "supporting_tasks": [
+        "K033",
+        "K034"
+      ],
+      "final_gate": "K048",
+      "test_target": "tests/qualification/test_q34_*.py",
+      "spec_ref": "../../architecture/06_CONTRATS_ET_QUALIFICATION.md",
+      "initial_evidence_status": "NOT_RUN"
+    },
+    {
+      "id": "Q35",
+      "supporting_tasks": [
+        "K037"
+      ],
+      "final_gate": "K048",
+      "test_target": "tests/qualification/test_q35_*.py",
+      "spec_ref": "../../architecture/06_CONTRATS_ET_QUALIFICATION.md",
+      "initial_evidence_status": "NOT_RUN"
+    },
+    {
+      "id": "Q36",
+      "supporting_tasks": [
+        "K045",
+        "K047"
+      ],
+      "final_gate": "K048",
+      "test_target": "tests/qualification/test_q36_*.py",
+      "spec_ref": "../../architecture/06_CONTRATS_ET_QUALIFICATION.md",
+      "initial_evidence_status": "NOT_RUN"
+    },
+    {
+      "id": "Q37",
+      "supporting_tasks": [
+        "K044",
+        "K046"
+      ],
+      "final_gate": "K048",
+      "test_target": "tests/qualification/test_q37_*.py",
+      "spec_ref": "../../architecture/06_CONTRATS_ET_QUALIFICATION.md",
+      "initial_evidence_status": "NOT_RUN"
+    },
+    {
+      "id": "Q38",
+      "supporting_tasks": [
+        "K026",
+        "K029",
+        "K031",
+        "K038",
+        "K046",
+        "K047"
+      ],
+      "final_gate": "K048",
+      "test_target": "tests/qualification/test_q38_*.py",
+      "spec_ref": "../../architecture/06_CONTRATS_ET_QUALIFICATION.md",
+      "initial_evidence_status": "NOT_RUN"
+    },
+    {
+      "id": "Q39",
+      "supporting_tasks": [
+        "K034",
+        "K040",
+        "K044"
+      ],
+      "final_gate": "K048",
+      "test_target": "tests/qualification/test_q39_*.py",
+      "spec_ref": "../../architecture/06_CONTRATS_ET_QUALIFICATION.md",
+      "initial_evidence_status": "NOT_RUN"
+    },
+    {
+      "id": "Q40",
+      "supporting_tasks": [
+        "K005",
+        "K024",
+        "K045"
+      ],
+      "final_gate": "K048",
+      "test_target": "tests/qualification/test_q40_*.py",
+      "spec_ref": "../../architecture/06_CONTRATS_ET_QUALIFICATION.md",
+      "initial_evidence_status": "NOT_RUN"
+    }
+  ]
+}

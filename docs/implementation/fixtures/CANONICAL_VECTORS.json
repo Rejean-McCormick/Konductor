@@ -1,0 +1,59 @@
+{
+  "description": "Sous-ensemble simple JCS; compléter avec vecteurs RFC 8785 en K003.",
+  "vectors": [
+    {
+      "id": "J01",
+      "input": {
+        "z": 1,
+        "a": "é"
+      },
+      "expected_canonical_utf8": "{\"a\":\"é\",\"z\":1}",
+      "expected_sha256": "fb64e573f7cde5b7efeda52ffc4bdd57572055b0b7e64a70172606c82c6c7eac"
+    },
+    {
+      "id": "J02",
+      "input": {
+        "a": "é",
+        "z": 1
+      },
+      "expected_canonical_utf8": "{\"a\":\"é\",\"z\":1}",
+      "expected_sha256": "fb64e573f7cde5b7efeda52ffc4bdd57572055b0b7e64a70172606c82c6c7eac"
+    },
+    {
+      "id": "J03",
+      "input": {
+        "u": [
+          true,
+          false,
+          null,
+          0
+        ],
+        "b": {
+          "a": 2,
+          "k": "fr-CA"
+        }
+      },
+      "expected_canonical_utf8": "{\"b\":{\"a\":2,\"k\":\"fr-CA\"},\"u\":[true,false,null,0]}",
+      "expected_sha256": "80d2e04ca90d5efa45312263d55b2969327a028f5871bafb624ff0385ffbffe7"
+    },
+    {
+      "id": "J04",
+      "input": {
+        "b": "é",
+        "a": "é"
+      },
+      "expected_canonical_utf8": "{\"a\":\"é\",\"b\":\"é\"}",
+      "expected_sha256": "f22b36490919217767bfdcc1a929138cfabb6d6f40539ea9165723e1a8cabcee"
+    },
+    {
+      "id": "J05",
+      "input": {
+        "id": "run-0001",
+        "sequence": 14,
+        "status": "WAITING"
+      },
+      "expected_canonical_utf8": "{\"id\":\"run-0001\",\"sequence\":14,\"status\":\"WAITING\"}",
+      "expected_sha256": "c7f66ce91fa61d6ad14aabca6f179ff7a47cf56a1e8e83ae3e44ea3a4af21809"
+    }
+  ]
+}

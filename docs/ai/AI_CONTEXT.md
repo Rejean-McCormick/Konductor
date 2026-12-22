@@ -1,46 +1,25 @@
-<!-- koa-multilingual-v6-20261129:begin -->
-> **Référence de développement multilingue :** [Architecture multilingue du dépôt](../MULTILINGUE_ARCHITECTURE.md). Elle décrit le fonctionnement cible achevé et prévaut sur les anciennes orientations linguistiques. Les [adaptations et vérifications du code](../CODE_A_METTRE_A_JOUR_MULTILINGUE.md) sont suivies séparément. Les états de version, preuves historiques, verrous et contrats d’exécution propriétaires restent inchangés.
-<!-- koa-multilingual-v6-20261129:end -->
-
-<!-- kOA Doc Server · Docs IA · lot 03 · projet : Konductor · proposition dérivée à valider -->
 # Contexte IA — Konductor
 
-## Identité et périmètre observés
+Konductor est un moteur agentique durable, adaptatif et gouverné possédant sa propre sémantique du noyau. Les six plans fonctionnels et leurs responsabilités sont normatifs ; les adaptateurs peuvent varier. Le but est le travail vérifiable, pas l'autonomie non bornée.
 
-Conception d’un plan de contrôle pour l’orchestration durable de travaux autonomes IA bornés.
+## Frontières d'autorité
 
-**Limite d'autorité :** Les documents de conception délimitent le runtime, les policies, points de contrôle et observabilité; aucun exécuteur complet ne peut être présumé dans cette capture documentaire.
+- Agent : propose, évalue, produit ; ne commite jamais l'état global.
+- Workflow : transitions admissibles ; ne contourne pas policy, budgets ou receipts.
+- Kernel : seul writer logique des transitions, mandat et journal.
+- Hands : médiation des interactions externes ; intent/receipt et UNKNOWN.
+- Matrix, traces, mémoire et contexte : projections ou données ; aucune autorité sur droits.
+- Systèmes voisins : propriétaires de leurs modèles, politiques, données et tâches ; intégration par contrat adapté.
+- Multilinguisme : représentation distincte de l'identité ; ne pas inventer de traduction ou connaissance canonique.
 
-**Provenance :** `SmartDump_20261120_221507.zip` → `Konductor_Code_snapshot.zip` (20 novembre 2026). Les sources citées sont celles de cette capture; le propriétaire du dépôt conserve l'autorité sur les révisions présentes et futures.
+## Pratique
 
-## Avant toute proposition de modification
+Cartographier producteur, consommateur, contrat/version et permissions avant modifier une frontière. Respecter les critères de qualification de la référence ; si une source manque, indiquer absence ou non vérifié. Le dépôt d'architecture peut décrire le produit complet sans code présent : vérifier le checkout et [État de réalisation](../statut/ETAT_REALISATION.md) avant toute revendication d'implémentation, test ou déploiement.
 
-1. Déterminer si le travail demandé porte sur **un document, un contrat, une donnée, un exécutable ou un résultat dérivé**.
-2. Consulter les fichiers propriétaires, dans cet ordre :
-   - [`README.md`](../../README.md)
-   - [`docs/Konductor_Initial_Technical_Design.md`](../../docs/Konductor_Initial_Technical_Design.md)
-   - [`docs/References/Nexussy_AI_Architecture_Report.md`](../../docs/References/Nexussy_AI_Architecture_Report.md)
+Les agents ne doivent pas substituer un framework à l'architecture propre de Konductor. Toute dépendance est un composant de port et doit passer les tests de contrat. Toute évolution s'inscrit dans un ADR, pas dans un comportement caché de prompt. Lors d'un diagnostic, enregistrer révision, environnement, périmètre, références et résultat réellement observé ; ne pas inventer de profil d'ingénierie.
 
-3. Vérifier les éventuels `AGENTS.md`, manifests, locks, schémas ou décisions de ce checkout; ne pas traiter cette fiche dérivée comme un substitut.
-4. Cartographier producteur, consommateur, format, version et permissions pour chaque frontière franchie.
+Pour les exports kOA Doc Server : sélectionner les sources explicitement, préserver noms/versions/empreintes, minimiser données sensibles et rapports privés ; les vues dérivées ne sont pas des propriétaires de contrats. Référence source et état de preuve restent distincts. Kristal Framework s'applique seulement dans le périmètre adopté par le propriétaire.
 
-## Procédure adaptée
+## Support de réalisation
 
-**Tâche type :** Lire la vision et le design technique, définir les entrées/sorties et les refus, puis rechercher explicitement l’implémentation et les preuves avant toute revendication.
-
-**Éviter précisément :** Les descriptions d’agents, workflows ou intégrations dans les références ne constituent pas des capacités livrées.
-
-**Contrôles attendus avant la conclusion :** identifier les tests, validateurs et rapports réellement présents sur le système cible; exécuter uniquement ceux qui sont non destructifs et appropriés; relier chaque résultat à une révision et un environnement précis. En absence de code/test (ou si les sources sont insuffisantes), écrire « non vérifié », jamais « PASS ».
-
-## Utilisation par kOA Doc Server
-
-- **Lecture et export :** n'inclure que les documents explicitement sélectionnés, avec chemins relatifs, empreintes et provenance.
-- **RepoSurveyor :** profils mesurés séparément à partir du code local. Ne pas fabriquer `ENGINEERING_PROFILE.md` depuis cette fiche; l'alias français est `PROFIL_INGENIERIE.md` après génération réelle.
-- **Diagnostics :** observations datées, preuves historiques et états certifiés restent distincts. Aucune promotion automatique.
-- **Wikis et vues :** documents dérivés, jamais propriétaires des contrats ni des permissions.
-- **Confidentialité :** filtrer secrets, données personnelles, médias sous droits, caches, backups et rapports privés avant un ZIP de contexte IA.
-- **Standard Kristal Framework v11 :** si pertinent, consulter le cadre comme référence possible, sans l'exiger pour naviguer ni forcer une migration du profil historique du dépôt.
-
-## État de cette fiche
-
-`DOCUMENTATION_REDACTIONNELLE_A_REVOIR` : elle facilite le démarrage d'un agent, mais **ne prouve aucun état d'intégration, publication, conformité ni maturité**.
+[Kit implémentation](../implementation/00_START_HERE.md) : utiliser BACKLOG et STATE, lire les contrats de la tâche, vérifier le checkout, implémenter et exécuter les tests, actualiser la preuve et le prochain ticket. Le schema JSON structure les objets, la politique, les gardes et les transactions restent des obligations codées. Les fakes local-sim sont le premier environnement ; les effets live ne sont jamais un objectif implicite de la qualification.

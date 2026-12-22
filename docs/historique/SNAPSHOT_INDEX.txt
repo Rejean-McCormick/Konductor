@@ -1,0 +1,24 @@
+ZmartZnap snapshot file index
+Source root: C:\mycode\Konductor\Konductor
+Files included: 18
+
+.gitattributes
+.gitignore
+ACKNOWLEDGEMENTS.md
+AGENTS.md
+docs/ai/AI_CONTEXT.md
+docs/ai/INDEX.md
+docs/CODE_A_METTRE_A_JOUR_MULTILINGUE.md
+docs/Konductor_Initial_Technical_Design.md
+docs/MULTILINGUE_ARCHITECTURE.md
+docs/References/AG2.txt
+docs/References/CrewAI.txt
+docs/References/LangGraph.txt
+docs/References/MetaGPT.txt
+docs/References/Microsoft Agent.txt
+docs/References/Nexussy_AI_Architecture_Report.md
+docs/References/SwarmCraft.txt
+Launch_MULTiSmartDump.lnk
+README.md
+
+Index file: SNAPSHOT_INDEX.txt

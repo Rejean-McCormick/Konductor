@@ -1,0 +1,597 @@
+{
+  "schema_version": "2.0",
+  "baseline": "architecture-reference-v2.0 + implementation-kit",
+  "repository_revision": null,
+  "updated_at": "2026-12-21",
+  "status": "NOT_STARTED",
+  "tasks": [
+    {
+      "id": "K001",
+      "status": "TODO",
+      "evidence": [],
+      "last_revision": null,
+      "blocker": null,
+      "next_action": "Lire docs et réaliser selon BACKLOG."
+    },
+    {
+      "id": "K002",
+      "status": "TODO",
+      "evidence": [],
+      "last_revision": null,
+      "blocker": null,
+      "next_action": null
+    },
+    {
+      "id": "K003",
+      "status": "TODO",
+      "evidence": [],
+      "last_revision": null,
+      "blocker": null,
+      "next_action": null
+    },
+    {
+      "id": "K004",
+      "status": "TODO",
+      "evidence": [],
+      "last_revision": null,
+      "blocker": null,
+      "next_action": null
+    },
+    {
+      "id": "K005",
+      "status": "TODO",
+      "evidence": [],
+      "last_revision": null,
+      "blocker": null,
+      "next_action": null
+    },
+    {
+      "id": "K006",
+      "status": "TODO",
+      "evidence": [],
+      "last_revision": null,
+      "blocker": null,
+      "next_action": null
+    },
+    {
+      "id": "K007",
+      "status": "TODO",
+      "evidence": [],
+      "last_revision": null,
+      "blocker": null,
+      "next_action": null
+    },
+    {
+      "id": "K008",
+      "status": "TODO",
+      "evidence": [],
+      "last_revision": null,
+      "blocker": null,
+      "next_action": null
+    },
+    {
+      "id": "K009",
+      "status": "TODO",
+      "evidence": [],
+      "last_revision": null,
+      "blocker": null,
+      "next_action": null
+    },
+    {
+      "id": "K010",
+      "status": "TODO",
+      "evidence": [],
+      "last_revision": null,
+      "blocker": null,
+      "next_action": null
+    },
+    {
+      "id": "K011",
+      "status": "TODO",
+      "evidence": [],
+      "last_revision": null,
+      "blocker": null,
+      "next_action": null
+    },
+    {
+      "id": "K012",
+      "status": "TODO",
+      "evidence": [],
+      "last_revision": null,
+      "blocker": null,
+      "next_action": null
+    },
+    {
+      "id": "K013",
+      "status": "TODO",
+      "evidence": [],
+      "last_revision": null,
+      "blocker": null,
+      "next_action": null
+    },
+    {
+      "id": "K014",
+      "status": "TODO",
+      "evidence": [],
+      "last_revision": null,
+      "blocker": null,
+      "next_action": null
+    },
+    {
+      "id": "K015",
+      "status": "TODO",
+      "evidence": [],
+      "last_revision": null,
+      "blocker": null,
+      "next_action": null
+    },
+    {
+      "id": "K016",
+      "status": "TODO",
+      "evidence": [],
+      "last_revision": null,
+      "blocker": null,
+      "next_action": null
+    },
+    {
+      "id": "K017",
+      "status": "TODO",
+      "evidence": [],
+      "last_revision": null,
+      "blocker": null,
+      "next_action": null
+    },
+    {
+      "id": "K018",
+      "status": "TODO",
+      "evidence": [],
+      "last_revision": null,
+      "blocker": null,
+      "next_action": null
+    },
+    {
+      "id": "K019",
+      "status": "TODO",
+      "evidence": [],
+      "last_revision": null,
+      "blocker": null,
+      "next_action": null
+    },
+    {
+      "id": "K020",
+      "status": "TODO",
+      "evidence": [],
+      "last_revision": null,
+      "blocker": null,
+      "next_action": null
+    },
+    {
+      "id": "K021",
+      "status": "TODO",
+      "evidence": [],
+      "last_revision": null,
+      "blocker": null,
+      "next_action": null
+    },
+    {
+      "id": "K022",
+      "status": "TODO",
+      "evidence": [],
+      "last_revision": null,
+      "blocker": null,
+      "next_action": null
+    },
+    {
+      "id": "K023",
+      "status": "TODO",
+      "evidence": [],
+      "last_revision": null,
+      "blocker": null,
+      "next_action": null
+    },
+    {
+      "id": "K024",
+      "status": "TODO",
+      "evidence": [],
+      "last_revision": null,
+      "blocker": null,
+      "next_action": null
+    },
+    {
+      "id": "K025",
+      "status": "TODO",
+      "evidence": [],
+      "last_revision": null,
+      "blocker": null,
+      "next_action": null
+    },
+    {
+      "id": "K026",
+      "status": "TODO",
+      "evidence": [],
+      "last_revision": null,
+      "blocker": null,
+      "next_action": null
+    },
+    {
+      "id": "K027",
+      "status": "TODO",
+      "evidence": [],
+      "last_revision": null,
+      "blocker": null,
+      "next_action": null
+    },
+    {
+      "id": "K028",
+      "status": "TODO",
+      "evidence": [],
+      "last_revision": null,
+      "blocker": null,
+      "next_action": null
+    },
+    {
+      "id": "K029",
+      "status": "TODO",
+      "evidence": [],
+      "last_revision": null,
+      "blocker": null,
+      "next_action": null
+    },
+    {
+      "id": "K030",
+      "status": "TODO",
+      "evidence": [],
+      "last_revision": null,
+      "blocker": null,
+      "next_action": null
+    },
+    {
+      "id": "K031",
+      "status": "TODO",
+      "evidence": [],
+      "last_revision": null,
+      "blocker": null,
+      "next_action": null
+    },
+    {
+      "id": "K032",
+      "status": "TODO",
+      "evidence": [],
+      "last_revision": null,
+      "blocker": null,
+      "next_action": null
+    },
+    {
+      "id": "K033",
+      "status": "TODO",
+      "evidence": [],
+      "last_revision": null,
+      "blocker": null,
+      "next_action": null
+    },
+    {
+      "id": "K034",
+      "status": "TODO",
+      "evidence": [],
+      "last_revision": null,
+      "blocker": null,
+      "next_action": null
+    },
+    {
+      "id": "K035",
+      "status": "TODO",
+      "evidence": [],
+      "last_revision": null,
+      "blocker": null,
+      "next_action": null
+    },
+    {
+      "id": "K036",
+      "status": "TODO",
+      "evidence": [],
+      "last_revision": null,
+      "blocker": null,
+      "next_action": null
+    },
+    {
+      "id": "K037",
+      "status": "TODO",
+      "evidence": [],
+      "last_revision": null,
+      "blocker": null,
+      "next_action": null
+    },
+    {
+      "id": "K038",
+      "status": "TODO",
+      "evidence": [],
+      "last_revision": null,
+      "blocker": null,
+      "next_action": null
+    },
+    {
+      "id": "K039",
+      "status": "TODO",
+      "evidence": [],
+      "last_revision": null,
+      "blocker": null,
+      "next_action": null
+    },
+    {
+      "id": "K040",
+      "status": "TODO",
+      "evidence": [],
+      "last_revision": null,
+      "blocker": null,
+      "next_action": null
+    },
+    {
+      "id": "K041",
+      "status": "TODO",
+      "evidence": [],
+      "last_revision": null,
+      "blocker": null,
+      "next_action": null
+    },
+    {
+      "id": "K042",
+      "status": "TODO",
+      "evidence": [],
+      "last_revision": null,
+      "blocker": null,
+      "next_action": null
+    },
+    {
+      "id": "K043",
+      "status": "TODO",
+      "evidence": [],
+      "last_revision": null,
+      "blocker": null,
+      "next_action": null
+    },
+    {
+      "id": "K044",
+      "status": "TODO",
+      "evidence": [],
+      "last_revision": null,
+      "blocker": null,
+      "next_action": null
+    },
+    {
+      "id": "K045",
+      "status": "TODO",
+      "evidence": [],
+      "last_revision": null,
+      "blocker": null,
+      "next_action": null
+    },
+    {
+      "id": "K046",
+      "status": "TODO",
+      "evidence": [],
+      "last_revision": null,
+      "blocker": null,
+      "next_action": null
+    },
+    {
+      "id": "K047",
+      "status": "TODO",
+      "evidence": [],
+      "last_revision": null,
+      "blocker": null,
+      "next_action": null
+    },
+    {
+      "id": "K048",
+      "status": "TODO",
+      "evidence": [],
+      "last_revision": null,
+      "blocker": null,
+      "next_action": null
+    }
+  ],
+  "qualification": [
+    {
+      "id": "Q01",
+      "status": "NOT_RUN",
+      "evidence": []
+    },
+    {
+      "id": "Q02",
+      "status": "NOT_RUN",
+      "evidence": []
+    },
+    {
+      "id": "Q03",
+      "status": "NOT_RUN",
+      "evidence": []
+    },
+    {
+      "id": "Q04",
+      "status": "NOT_RUN",
+      "evidence": []
+    },
+    {
+      "id": "Q05",
+      "status": "NOT_RUN",
+      "evidence": []
+    },
+    {
+      "id": "Q06",
+      "status": "NOT_RUN",
+      "evidence": []
+    },
+    {
+      "id": "Q07",
+      "status": "NOT_RUN",
+      "evidence": []
+    },
+    {
+      "id": "Q08",
+      "status": "NOT_RUN",
+      "evidence": []
+    },
+    {
+      "id": "Q09",
+      "status": "NOT_RUN",
+      "evidence": []
+    },
+    {
+      "id": "Q10",
+      "status": "NOT_RUN",
+      "evidence": []
+    },
+    {
+      "id": "Q11",
+      "status": "NOT_RUN",
+      "evidence": []
+    },
+    {
+      "id": "Q12",
+      "status": "NOT_RUN",
+      "evidence": []
+    },
+    {
+      "id": "Q13",
+      "status": "NOT_RUN",
+      "evidence": []
+    },
+    {
+      "id": "Q14",
+      "status": "NOT_RUN",
+      "evidence": []
+    },
+    {
+      "id": "Q15",
+      "status": "NOT_RUN",
+      "evidence": []
+    },
+    {
+      "id": "Q16",
+      "status": "NOT_RUN",
+      "evidence": []
+    },
+    {
+      "id": "Q17",
+      "status": "NOT_RUN",
+      "evidence": []
+    },
+    {
+      "id": "Q18",
+      "status": "NOT_RUN",
+      "evidence": []
+    },
+    {
+      "id": "Q19",
+      "status": "NOT_RUN",
+      "evidence": []
+    },
+    {
+      "id": "Q20",
+      "status": "NOT_RUN",
+      "evidence": []
+    },
+    {
+      "id": "Q21",
+      "status": "NOT_RUN",
+      "evidence": []
+    },
+    {
+      "id": "Q22",
+      "status": "NOT_RUN",
+      "evidence": []
+    },
+    {
+      "id": "Q23",
+      "status": "NOT_RUN",
+      "evidence": []
+    },
+    {
+      "id": "Q24",
+      "status": "NOT_RUN",
+      "evidence": []
+    },
+    {
+      "id": "Q25",
+      "status": "NOT_RUN",
+      "evidence": []
+    },
+    {
+      "id": "Q26",
+      "status": "NOT_RUN",
+      "evidence": []
+    },
+    {
+      "id": "Q27",
+      "status": "NOT_RUN",
+      "evidence": []
+    },
+    {
+      "id": "Q28",
+      "status": "NOT_RUN",
+      "evidence": []
+    },
+    {
+      "id": "Q29",
+      "status": "NOT_RUN",
+      "evidence": []
+    },
+    {
+      "id": "Q30",
+      "status": "NOT_RUN",
+      "evidence": []
+    },
+    {
+      "id": "Q31",
+      "status": "NOT_RUN",
+      "evidence": []
+    },
+    {
+      "id": "Q32",
+      "status": "NOT_RUN",
+      "evidence": []
+    },
+    {
+      "id": "Q33",
+      "status": "NOT_RUN",
+      "evidence": []
+    },
+    {
+      "id": "Q34",
+      "status": "NOT_RUN",
+      "evidence": []
+    },
+    {
+      "id": "Q35",
+      "status": "NOT_RUN",
+      "evidence": []
+    },
+    {
+      "id": "Q36",
+      "status": "NOT_RUN",
+      "evidence": []
+    },
+    {
+      "id": "Q37",
+      "status": "NOT_RUN",
+      "evidence": []
+    },
+    {
+      "id": "Q38",
+      "status": "NOT_RUN",
+      "evidence": []
+    },
+    {
+      "id": "Q39",
+      "status": "NOT_RUN",
+      "evidence": []
+    },
+    {
+      "id": "Q40",
+      "status": "NOT_RUN",
+      "evidence": []
+    }
+  ],
+  "next_task": "K001",
+  "note": "Etat initial documentaire. Reinspecter checkout avant de coder."
+}

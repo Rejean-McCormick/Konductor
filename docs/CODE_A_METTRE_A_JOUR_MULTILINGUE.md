@@ -4,7 +4,7 @@
 
 | ID | Priorité | État | Travail |
 |---|---|---|---|
-| ML-KONDUCTOR-01 | P1 | À vérifier / adapter | Documentation de conception; vérifier l'existence des exécuteurs, pas de fonction déployée présumée. |
+| ML-KONDUCTOR-01 | P1 | À vérifier / adapter | Implémenter et qualifier les contrats de la référence v2.0 ; vérifier les exécutables réellement présents avant toute revendication. |
 | ML-KONDUCTOR-02 | P1 | À vérifier | Cartographier les points de consommation linguistique et les champs de langue/ID/révision; réutiliser le contrat propriétaire et l’adaptateur diK là où il y a des concepts, sans dépendance diK artificielle. |
 | ML-KONDUCTOR-03 | P1 | À qualifier | Tester reprise par identité de tâche, locale indépendante des décisions, traçabilité des résultats. |
 
@@ -14,6 +14,11 @@
 2. Si un contrat doit évoluer, préparer la révision propriétaire et ses fixtures; ne pas changer un pin, un lock, une autorisation, une publication ou une identité implicitement.
 3. Implémenter uniquement l’écart confirmé; tester les profils supportés et au moins une langue hors profil quand le produit est extensible, sans déclarer 80 langues grammaticalement validées.
 4. Enregistrer preuves, versions, résultats et périmètre. Fermer une tâche uniquement après vérification; aucun statut de release automatique.
+
+## Référence d’architecture
+
+- [Référence v2.0](architecture/00_REFERENCE.md) — système cible complet.
+- [État de réalisation](statut/ETAT_REALISATION.md) — état et preuves factuels.
 
 ## Sources documentaires à vérifier
 

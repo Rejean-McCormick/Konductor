@@ -1,0 +1,92 @@
+{
+  "schema_version": "2.0",
+  "vectors": [
+    {
+      "id": "E01",
+      "binding": {
+        "schema_version": "2.0",
+        "operation_id": "op-demo",
+        "run_id": "run-demo",
+        "step_id": "step-a",
+        "principal_ref": {
+          "kind": "principal",
+          "id": "user-sim",
+          "version": "2.0"
+        },
+        "scope": {
+          "tenant_id": "tenant-sim",
+          "resource_refs": [],
+          "actions": [
+            "FAKE_EXPORT"
+          ],
+          "destinations": [
+            "fake-local"
+          ]
+        },
+        "tool_ref": {
+          "kind": "tool",
+          "id": "fake-export",
+          "version": "2.0"
+        },
+        "target_ref": {
+          "kind": "target",
+          "id": "fake-target",
+          "version": "2.0"
+        },
+        "args_hash": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "risk_class": "R2",
+        "policy_ref": {
+          "kind": "policy",
+          "id": "local-sim",
+          "version": "2.0"
+        },
+        "deadline": "2030-01-01T00:00:00Z"
+      },
+      "expected_digest": "354adc67774a72edce500a664eb8f45c1933293b448ecfee56a58c4aed104bd1"
+    },
+    {
+      "id": "E02",
+      "binding": {
+        "schema_version": "2.0",
+        "operation_id": "op-demo",
+        "run_id": "run-demo",
+        "step_id": "step-a",
+        "principal_ref": {
+          "kind": "principal",
+          "id": "user-sim",
+          "version": "2.0"
+        },
+        "scope": {
+          "tenant_id": "tenant-sim",
+          "resource_refs": [],
+          "actions": [
+            "FAKE_EXPORT"
+          ],
+          "destinations": [
+            "fake-local"
+          ]
+        },
+        "tool_ref": {
+          "kind": "tool",
+          "id": "fake-export",
+          "version": "2.0"
+        },
+        "target_ref": {
+          "kind": "target",
+          "id": "fake-target-b",
+          "version": "2.0"
+        },
+        "args_hash": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "risk_class": "R2",
+        "policy_ref": {
+          "kind": "policy",
+          "id": "local-sim",
+          "version": "2.0"
+        },
+        "deadline": "2030-01-01T00:00:00Z"
+      },
+      "expected_digest": "28fc285fbd6116480e35d7e57d41f6a9846d53c155bdffb4cb10d71355a47c24"
+    }
+  ],
+  "invariant": "The approval for E01 cannot authorize E02."
+}
